@@ -877,4 +877,49 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         const unchangedQuarterly = page12Items.find((item) => item.id === quarterly.id);
         expect(unchangedQuarterly.description).to.equal(quarterly.description);
     });
+
+    // Connor's third report on pull request #57: a quarterly report due in 30 days and an annual
+    // report also due in 30 days, measured from the fiscal year rather than the quarter, were
+    // wrongly treated as a duplicate since every number they mention matches. Only the reporting
+    // cadence itself (quarter vs. fiscal year) tells them apart.
+    it('keeps both obligations when they share every number but name a different reporting cadence', async () => {
+        const [quarterly] = await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Submit the quarterly financial report within 30 days after the end of each quarter.',
+            found: true,
+            sources: JSON.stringify([{ documentId, pageNumber: 15, excerpt: 'The quarterly financial report is due within 30 days after each quarter.' }]),
+        }).returning('*');
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    // The chunk that already succeeded on the first, incomplete run finding the
+                    // quarterly report again: a true duplicate of the item already on file.
+                    category: 'reporting',
+                    description: 'The quarterly financial report is due to the awarding agency within 30 days of each quarter.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 15, excerpt: 'The quarterly financial report is due within 30 days after each quarter.' }],
+                }),
+                buildChecklistItem({
+                    // The annual report: a genuinely different obligation, sharing the category,
+                    // page, and even the day count, but measured from the fiscal year instead.
+                    category: 'reporting',
+                    description: 'Submit the annual financial report within 30 days after the fiscal year ends.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 15, excerpt: 'The annual financial report is due within 30 days after the fiscal year ends.' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+        expect(saved[0].description).to.equal('Submit the annual financial report within 30 days after the fiscal year ends.');
+
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page15Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 15));
+        expect(page15Items).to.have.length(2);
+        const unchangedQuarterly = page15Items.find((item) => item.id === quarterly.id);
+        expect(unchangedQuarterly.description).to.equal(quarterly.description);
+    });
 });

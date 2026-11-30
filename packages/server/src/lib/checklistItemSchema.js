@@ -96,8 +96,29 @@ function distinguishingNumbers(text) {
     return new Set(String(text || '').match(/\d+/g) || []);
 }
 
-function sameNumbers(numbersA, numbersB) {
-    return numbersA.size === numbersB.size && [...numbersA].every((number) => numbersB.has(number));
+// Reporting cadence terms (AN-17 follow-up, Connor's third report on pull request #57): a
+// quarterly report and an annual report can share the exact same day count ("due in 30 days"),
+// with the only real difference being which period the deadline is measured from. These are kept
+// narrow and unambiguous on purpose: "quarter"/"fiscal" rarely mean anything else in a grant
+// notice, but a bare "year" or "month" often names a duration (e.g. "retained for three years")
+// rather than a recurrence, so those are left out to avoid blocking a genuine reworded duplicate.
+const FREQUENCY_TERMS = new Set([
+    'daily', 'weekly', 'monthly', 'quarterly', 'quarter', 'semiannual', 'semiannually',
+    'biennial', 'annual', 'annually', 'fiscal',
+]);
+
+function distinguishingFrequencyTerms(text) {
+    return new Set(
+        String(text || '')
+            .toLowerCase()
+            .replace(/[^a-z\s]/g, ' ')
+            .split(/\s+/)
+            .filter((word) => FREQUENCY_TERMS.has(word)),
+    );
+}
+
+function sameSet(setA, setB) {
+    return setA.size === setB.size && [...setA].every((value) => setB.has(value));
 }
 
 // Picked empirically: high enough that two distinct obligations sharing a page and category (e.g.
@@ -127,7 +148,16 @@ function describesSameObligation(textA, textB) {
     // #57). This can occasionally miss a true duplicate that happens to add an incidental extra
     // number, but a missed duplicate is only an extra item a person can reject; a wrongly merged
     // one silently loses an obligation altogether.
-    if (numbersA.size > 0 && numbersB.size > 0 && !sameNumbers(numbersA, numbersB)) {
+    if (numbersA.size > 0 && numbersB.size > 0 && !sameSet(numbersA, numbersB)) {
+        return false;
+    }
+
+    const frequencyA = distinguishingFrequencyTerms(textA);
+    const frequencyB = distinguishingFrequencyTerms(textB);
+    // A quarterly report due in 30 days and an annual report due in 30 days (measured from the
+    // fiscal year instead) share every number, so the numbers check above lets them through; the
+    // reporting cadence itself is the only thing that tells them apart.
+    if (frequencyA.size > 0 && frequencyB.size > 0 && !sameSet(frequencyA, frequencyB)) {
         return false;
     }
 

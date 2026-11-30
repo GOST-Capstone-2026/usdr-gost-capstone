@@ -121,6 +121,24 @@ describe('describesSameObligation', () => {
         )).to.equal(false);
     });
 
+    // Connor's third report on pull request #57: a quarterly report due in 30 days and an annual
+    // report also due in 30 days (measured from the fiscal year, not the quarter) were wrongly
+    // treated as a duplicate, since they share every number. The reporting cadence itself (quarter
+    // vs. fiscal year) is the only thing that tells them apart here.
+    it('treats a different reporting cadence as a different obligation, even when every number matches', () => {
+        expect(describesSameObligation(
+            'Submit the quarterly financial report within 30 days after the end of each quarter.',
+            'Submit the annual financial report within 30 days after the fiscal year ends.',
+        )).to.equal(false);
+    });
+
+    it('still recognizes a reworded repeat when both mention the same reporting cadence', () => {
+        expect(describesSameObligation(
+            'Submit the quarterly financial report within 30 days after the end of each quarter.',
+            'The quarterly financial report is due to the awarding agency within 30 days of each quarter.',
+        )).to.equal(true);
+    });
+
     it('does not let a shared number alone force a match when the surrounding wording still differs', () => {
         expect(describesSameObligation(
             'Submit a certified audit report within 30 days of the project end date.',
