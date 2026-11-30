@@ -110,6 +110,17 @@ describe('describesSameObligation', () => {
         )).to.equal(false);
     });
 
+    // Connor's second report on pull request #57: a quarterly financial report for 2026 due in 30
+    // days, and an annual financial report for 2026 due in 90 days, were wrongly treated as a
+    // duplicate because they also share the reporting year. A number in common must not excuse a
+    // different one disagreeing.
+    it('treats a shared year as insufficient to excuse a differing day count', () => {
+        expect(describesSameObligation(
+            'Submit the quarterly financial report for 2026 within 30 days after the end of each quarter.',
+            'Submit the annual financial report for 2026 within 90 days after the end of the project period.',
+        )).to.equal(false);
+    });
+
     it('does not let a shared number alone force a match when the surrounding wording still differs', () => {
         expect(describesSameObligation(
             'Submit a certified audit report within 30 days of the project end date.',

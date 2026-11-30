@@ -832,4 +832,49 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         expect(saved).to.have.length(1);
         expect(saved[0].description).to.equal('Submit an annual performance report to the awarding agency within 90 days after the end of the project period.');
     });
+
+    // Connor's second report on pull request #57: a quarterly financial report for 2026 due in 30
+    // days, and an annual financial report for 2026 due in 90 days, on the same page. A retry that
+    // finds both after the annual report's chunk failed on the first run must keep both, not drop
+    // the annual report as a duplicate of the quarterly one just because they share a year.
+    it('keeps both obligations when the only thing they share is a reporting year, not the deadline itself', async () => {
+        const [quarterly] = await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Submit the quarterly financial report for 2026 within 30 days after the end of each quarter.',
+            found: true,
+            sources: JSON.stringify([{ documentId, pageNumber: 12, excerpt: 'The quarterly financial report for 2026 is due within 30 days.' }]),
+        }).returning('*');
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    // The chunk that already succeeded on the first, incomplete run finding the
+                    // quarterly report again: a true duplicate of the item already on file.
+                    category: 'reporting',
+                    description: 'Submit the quarterly financial report for 2026 within 30 days of each quarter end.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 12, excerpt: 'The quarterly financial report for 2026 is due within 30 days.' }],
+                }),
+                buildChecklistItem({
+                    // The annual report: a genuinely different obligation that shares the
+                    // reporting year, and the page, with the quarterly one, but not the deadline.
+                    category: 'reporting',
+                    description: 'Submit the annual financial report for 2026 within 90 days after the end of the project period.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 12, excerpt: 'The annual financial report for 2026 is due within 90 days.' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+        expect(saved[0].description).to.equal('Submit the annual financial report for 2026 within 90 days after the end of the project period.');
+
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page12Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 12));
+        expect(page12Items).to.have.length(2);
+        const unchangedQuarterly = page12Items.find((item) => item.id === quarterly.id);
+        expect(unchangedQuarterly.description).to.equal(quarterly.description);
+    });
 });

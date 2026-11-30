@@ -96,6 +96,10 @@ function distinguishingNumbers(text) {
     return new Set(String(text || '').match(/\d+/g) || []);
 }
 
+function sameNumbers(numbersA, numbersB) {
+    return numbersA.size === numbersB.size && [...numbersA].every((number) => numbersB.has(number));
+}
+
 // Picked empirically: high enough that two distinct obligations sharing a page and category (e.g.
 // two different submission requirements cited from the same page) don't share enough meaningful
 // words to pass, but low enough that a reworded repeat of the same obligation still does.
@@ -116,7 +120,14 @@ const DUPLICATE_WORD_OVERLAP_THRESHOLD = 0.6;
 function describesSameObligation(textA, textB) {
     const numbersA = distinguishingNumbers(textA);
     const numbersB = distinguishingNumbers(textB);
-    if (numbersA.size > 0 && numbersB.size > 0 && ![...numbersA].some((number) => numbersB.has(number))) {
+    // Any difference in the numbers mentioned, not just no overlap at all, is treated as proof
+    // these are different obligations. A quarterly report due in 30 days and an annual report due
+    // in 90 days can both name the same reporting year: that shared year must not be enough to
+    // let the differing day count through (AN-17 follow-up, Connor's second report on pull request
+    // #57). This can occasionally miss a true duplicate that happens to add an incidental extra
+    // number, but a missed duplicate is only an extra item a person can reject; a wrongly merged
+    // one silently loses an obligation altogether.
+    if (numbersA.size > 0 && numbersB.size > 0 && !sameNumbers(numbersA, numbersB)) {
         return false;
     }
 
