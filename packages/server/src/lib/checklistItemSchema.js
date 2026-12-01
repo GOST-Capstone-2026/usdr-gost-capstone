@@ -156,8 +156,14 @@ function describesSameObligation(textA, textB) {
     const frequencyB = distinguishingFrequencyTerms(textB);
     // A quarterly report due in 30 days and an annual report due in 30 days (measured from the
     // fiscal year instead) share every number, so the numbers check above lets them through; the
-    // reporting cadence itself is the only thing that tells them apart.
-    if (frequencyA.size > 0 && frequencyB.size > 0 && !sameSet(frequencyA, frequencyB)) {
+    // reporting cadence itself is the only thing that tells them apart. This blocks whenever
+    // EITHER side names a cadence and the two don't match exactly, not only when both do and
+    // disagree: a notice that says "after the year ends" instead of "annual" or "fiscal" names no
+    // recognized cadence term at all, and that one-sided silence is itself a reason not to assume
+    // a match, not permission to fall through to the word-overlap check below (AN-17 follow-up,
+    // Connor's fourth report on pull request #57: "keep both for human review whenever it can't
+    // establish that they refer to the same obligation").
+    if ((frequencyA.size > 0 || frequencyB.size > 0) && !sameSet(frequencyA, frequencyB)) {
         return false;
     }
 

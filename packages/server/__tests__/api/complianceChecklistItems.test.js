@@ -922,4 +922,49 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         const unchangedQuarterly = page15Items.find((item) => item.id === quarterly.id);
         expect(unchangedQuarterly.description).to.equal(quarterly.description);
     });
+
+    // Connor's fourth report on pull request #57: wording the year-end requirement as "after the
+    // year ends" instead of "annual" or "fiscal" names no recognized cadence term at all, so the
+    // previous fix (which only compared cadence when both sides named one) let it through
+    // uncompared and the retry kept only the quarterly item.
+    it('keeps both obligations when one names a cadence the other does not name at all', async () => {
+        const [quarterly] = await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Submit the quarterly financial report within 30 days after the end of each quarter.',
+            found: true,
+            sources: JSON.stringify([{ documentId, pageNumber: 21, excerpt: 'The quarterly financial report is due within 30 days after each quarter.' }]),
+        }).returning('*');
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    // The chunk that already succeeded on the first, incomplete run finding the
+                    // quarterly report again: a true duplicate of the item already on file.
+                    category: 'reporting',
+                    description: 'The quarterly financial report is due to the awarding agency within 30 days of each quarter.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 21, excerpt: 'The quarterly financial report is due within 30 days after each quarter.' }],
+                }),
+                buildChecklistItem({
+                    // The year-end report: a genuinely different obligation, worded plainly enough
+                    // that it names no recognized cadence term at all.
+                    category: 'reporting',
+                    description: 'Submit the financial report within 30 days after the year ends.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 21, excerpt: 'The financial report is due within 30 days after the year ends.' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+        expect(saved[0].description).to.equal('Submit the financial report within 30 days after the year ends.');
+
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page21Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 21));
+        expect(page21Items).to.have.length(2);
+        const unchangedQuarterly = page21Items.find((item) => item.id === quarterly.id);
+        expect(unchangedQuarterly.description).to.equal(quarterly.description);
+    });
 });

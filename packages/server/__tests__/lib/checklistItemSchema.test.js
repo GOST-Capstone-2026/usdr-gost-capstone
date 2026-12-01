@@ -139,6 +139,18 @@ describe('describesSameObligation', () => {
         )).to.equal(true);
     });
 
+    // Connor's fourth report on pull request #57: wording this plainly, "after the year ends"
+    // instead of "annual" or "fiscal", names no recognized cadence term at all, so the previous
+    // fix's both-sides-must-have-a-term check let it slip past uncompared and the heavy shared
+    // boilerplate pushed the word overlap over the threshold. One side naming a cadence the other
+    // doesn't name at all is itself reason enough not to assume these are the same obligation.
+    it('treats one side naming a cadence the other does not name at all as a different obligation', () => {
+        expect(describesSameObligation(
+            'Submit the quarterly financial report within 30 days after the end of each quarter.',
+            'Submit the financial report within 30 days after the year ends.',
+        )).to.equal(false);
+    });
+
     it('does not let a shared number alone force a match when the surrounding wording still differs', () => {
         expect(describesSameObligation(
             'Submit a certified audit report within 30 days of the project end date.',
