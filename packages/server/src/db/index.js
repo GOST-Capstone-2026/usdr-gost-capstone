@@ -1264,10 +1264,13 @@ async function createInitialChecklistItems({ documentId, items }) {
 }
 
 // A candidate matches an existing item (AN-17 follow-up) either by its current description, or
-// by its original source citation. The description check alone misses a retry's rephrased repeat
-// of an item a person has since reworded past recognition: editing only ever changes description,
-// due date, and notes, never sources, so the original AI citation is still there to recognize it
-// by even when the description no longer resembles it at all.
+// by its original source citation, each compared exactly aside from case and whitespace (AN-17
+// follow-up, Connor's fifth report on pull request #57: fuzzy matching on either side kept
+// finding new ways to merge two different obligations, so a retry item is now only skipped when
+// one of these matches exactly; anything less certain is kept for a person to review). The
+// description check alone misses a retry's exact repeat of an item a person has since reworded:
+// editing only ever changes description, due date, and notes, never sources, so the original AI
+// citation is still there to recognize it by, as long as the retry quotes that same text again.
 function isLikelyDuplicateChecklistItem(existing, candidate) {
     if (describesSameObligation(existing.description, candidate.description)) {
         return true;

@@ -642,16 +642,15 @@ describe('addMissingChecklistItems (AN-17 follow-up retry behavior)', () => {
         expect(unchangedReporting.description).to.equal(reporting.description);
     });
 
-    it('adds nothing and returns an empty array when every candidate duplicates an item already on file', async () => {
+    it('adds nothing and returns an empty array when a candidate exactly repeats an item already on file', async () => {
         const saved = await db.addMissingChecklistItems({
             documentId,
             items: [
                 buildChecklistItem({
                     category: 'recordRetention',
-                    // Worded differently than the saved "Retain records for three years after
-                    // closeout.", but still describing the same obligation: shares enough of its
-                    // meaningful wording (records, three, years, closeout) to count as a dup.
-                    description: 'Records related to this award must be kept for a period of three years following closeout.',
+                    // Same text as the saved "Retain records for three years after closeout.",
+                    // aside from case and whitespace: an exact repeat, so it is skipped.
+                    description: '  RETAIN RECORDS for three years   after closeout.',
                     found: true,
                     sources: [{ documentId, pageNumber: 5, excerpt: 'different excerpt, same page' }],
                 }),
@@ -661,6 +660,29 @@ describe('addMissingChecklistItems (AN-17 follow-up retry behavior)', () => {
         expect(saved).to.deep.equal([]);
         const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
         expect(allItems).to.have.length(2);
+    });
+
+    // AN-17 follow-up, Connor's fifth report on pull request #57: fuzzy matching on wording was
+    // removed because it kept treating genuinely different obligations as duplicates. Worded
+    // differently than the saved "Retain records for three years after closeout." and citing a
+    // different excerpt, this no longer matches anything exactly, so it is kept for a person to
+    // review instead of silently dropped.
+    it('keeps a reworded repeat for human review now that fuzzy matching is removed', async () => {
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    category: 'recordRetention',
+                    description: 'Records related to this award must be kept for a period of three years following closeout.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 5, excerpt: 'different excerpt, same page' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        expect(allItems).to.have.length(3);
     });
 
     it('returns an empty array for a document that does not exist, instead of throwing', async () => {
@@ -774,7 +796,7 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         server.stop();
     });
 
-    it('recognizes an item by its original source citation after a person has reworded it past recognition', async () => {
+    it('recognizes an item by its original source citation, worded exactly the same way, after a person has reworded the description past recognition', async () => {
         const [edited] = await knex('checklist_items').insert({
             document_id: documentId,
             category: 'reporting',
@@ -793,7 +815,10 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
                     category: 'reporting',
                     description: 'Submit quarterly performance reports to the awarding agency within 30 days after each quarter.',
                     found: true,
-                    sources: [{ documentId, pageNumber: 3, excerpt: 'Quarterly reports must be submitted within 30 days of each quarter.' }],
+                    // Quotes the document the same way the original run did, aside from case and
+                    // whitespace: an exact repeat of the citation, so it is recognized even though
+                    // the description above no longer resembles it at all.
+                    sources: [{ documentId, pageNumber: 3, excerpt: '  QUARTERLY performance reports are due within 30 days   after each quarter.' }],
                 }),
             ],
         });
@@ -806,6 +831,45 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         expect(allItems[0].description).to.equal(edited.description);
         expect(allItems[0].verification_status).to.equal('verified');
         expect(allItems[0].version).to.equal(edited.version);
+    });
+
+    // AN-17 follow-up, Connor's fifth report on pull request #57: a retry's own quote of the same
+    // page need not come out word-for-word the same way twice. With fuzzy matching removed, a
+    // citation this differently worded no longer counts as the same evidence, so the retry item
+    // is kept instead of silently dropped, while the person's edit and verification on the
+    // existing item are left exactly as they were.
+    it('keeps a reworded repeat alongside an edited item, without touching that item\'s edits or verification', async () => {
+        const [edited] = await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Already checked, we file this one on time every quarter, every year.',
+            found: true,
+            sources: JSON.stringify([{ documentId, pageNumber: 4, excerpt: 'Quarterly performance reports are due within 30 days after each quarter.' }]),
+            verification_status: 'verified',
+            is_user_edited: true,
+        }).returning('*');
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    category: 'reporting',
+                    description: 'Submit quarterly performance reports to the awarding agency within 30 days after each quarter.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 4, excerpt: 'Quarterly reports must be submitted within 30 days of each quarter.' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page4Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 4));
+        expect(page4Items).to.have.length(2);
+        const unchangedEdited = page4Items.find((item) => item.id === edited.id);
+        expect(unchangedEdited.description).to.equal(edited.description);
+        expect(unchangedEdited.verification_status).to.equal('verified');
+        expect(unchangedEdited.version).to.equal(edited.version);
     });
 
     it('keeps a different obligation with a different numeric deadline instead of treating it as a duplicate', async () => {
@@ -966,5 +1030,99 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         expect(page21Items).to.have.length(2);
         const unchangedQuarterly = page21Items.find((item) => item.id === quarterly.id);
         expect(unchangedQuarterly.description).to.equal(quarterly.description);
+    });
+});
+
+// Connor's fifth report on pull request #57: fuzzy matching between an existing item and a retry
+// candidate was removed entirely, since each attempt to tune it around a reported false positive
+// (shared boilerplate, a shared number, a shared or absent cadence term) just found a new one,
+// here a month-end report and a year-end report sharing the same day count. A candidate is now
+// skipped only when its description or a cited excerpt is the same text as an existing item's,
+// aside from case and whitespace; everything else is kept for a person to review. Isolated in its
+// own document for the same reason as the blocks above.
+describe('addMissingChecklistItems (exact match only, fuzzy matching removed)', () => {
+    const agencyId = 0;
+    let server;
+    let cookie;
+    let documentId;
+
+    before(async function beforeHook() {
+        this.timeout(15000);
+        cookie = await getSessionCookie('grant-admin@usdigitalresponse.org');
+        server = await makeTestServer();
+
+        const uploadResponse = await server.post(`/api/organizations/${agencyId}/compliance/documents`)
+            .set('Cookie', cookie)
+            .field('grantId', '335255')
+            .attach('file', FIXTURE_PDF_PATH);
+        documentId = uploadResponse.body.document.id;
+    });
+
+    after(async () => {
+        if (documentId) {
+            await knex('checklist_items').where({ document_id: documentId }).del();
+            await knex('grant_documents').where({ id: documentId }).del();
+        }
+        server.stop();
+    });
+
+    it('keeps a month-end obligation and a year-end obligation that share the same day count', async () => {
+        const [monthly] = await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Submit the report within 30 days after each month ends.',
+            found: true,
+            sources: JSON.stringify([{ documentId, pageNumber: 30, excerpt: 'The report is due within 30 days after each month ends.' }]),
+        }).returning('*');
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    // The year-end report: a genuinely different obligation, sharing the category,
+                    // page, and day count, but measured from the year instead of the month.
+                    category: 'reporting',
+                    description: 'Submit the report within 30 days after the year ends.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 30, excerpt: 'The report is due within 30 days after the year ends.' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+        expect(saved[0].description).to.equal('Submit the report within 30 days after the year ends.');
+
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page30Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 30));
+        expect(page30Items).to.have.length(2);
+        const unchangedMonthly = page30Items.find((item) => item.id === monthly.id);
+        expect(unchangedMonthly.description).to.equal(monthly.description);
+    });
+
+    it('still skips an exact repeat of an existing item, aside from case and whitespace', async () => {
+        await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Submit the report within 30 days after each month ends.',
+            found: true,
+            sources: JSON.stringify([{ documentId, pageNumber: 31, excerpt: 'The report is due within 30 days after each month ends.' }]),
+        });
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    category: 'reporting',
+                    description: '  submit THE report within 30 days   after each month ends.',
+                    found: true,
+                    sources: [{ documentId, pageNumber: 31, excerpt: 'a different excerpt entirely' }],
+                }),
+            ],
+        });
+
+        expect(saved).to.deep.equal([]);
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page31Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 31));
+        expect(page31Items).to.have.length(1);
     });
 });
