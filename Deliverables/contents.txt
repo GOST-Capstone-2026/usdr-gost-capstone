@@ -35,7 +35,8 @@ other/
       (to be added)
 
 build.txt
-      How to build and run the project. (to be added)
+      How to build and run the project: hardware, software, packages,
+      step-by-step build in Docker, and how to check each part works.
 
 test.txt
       How to test the project: every test command with its expected result,

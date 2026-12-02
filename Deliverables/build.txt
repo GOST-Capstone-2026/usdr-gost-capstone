@@ -1,0 +1,164 @@
+BUILD INSTRUCTIONS - Grant Compliance Assistant (Group 32)
+Written by Allison Cerna, December 2, 2026
+
+Our app is built on USDR's GOST grant tool. Everything runs in Docker, so the
+steps are the same on Windows, Mac and Linux. Once it's built, see test.txt
+for how to test it.
+
+
+1) HARDWARE REQUIREMENTS
+
+- A 64-bit computer (Windows 10/11, macOS or Linux) that can run Docker Desktop
+- 8 GB of RAM at least (16 GB recommended, the app runs 5 containers)
+- About 10 GB of free disk space (Docker images, packages, database)
+- An internet connection for the first build (to download images, packages,
+  the matching model and Grants.gov data). After that it runs offline, except
+  for real AI calls.
+
+
+2) SOFTWARE REQUIREMENTS
+
+- Docker Desktop (with Docker Compose). On Windows, Docker Desktop uses WSL 2.
+- Git
+- A web browser
+- A free LocalStack account and auth token (LocalStack fakes the AWS services
+  the app uses, like file storage and queues):
+  https://docs.localstack.cloud/aws/getting-started/auth-token/
+- Optional: Python 3, only to fetch newer Grants.gov listings
+  (prepare_demo_opportunities.py, no extra packages needed)
+- Optional: Node.js 20.11.1 and Yarn 1.22+ on your own computer. Not needed to
+  build or run the app, since Docker includes them. Only needed to run a few
+  scripts outside Docker.
+
+
+3) PACKAGES / DEPENDENCIES TO INSTALL
+
+You don't install these by hand. Docker and Yarn install them in step 4:
+
+- Containers (from docker-compose.yml):
+    gost-app         Node.js 20 server (API), port 3000
+    gost-frontend    Vue.js website, port 8080
+    gost-postgres    PostgreSQL 13 database, port 5432
+    gost-localstack  fake AWS (S3 file storage, SQS queues, SES email), port 4566
+    gost-mailpit     fake email inbox for login links, port 8025
+- Node packages: listed in package.json, packages/server/package.json and
+  packages/client/package.json, with exact versions in yarn.lock
+- Matching model: all-MiniLM-L6-v2 (about 24 MB, pinned version, runs locally,
+  downloaded once in step 4.6)
+
+
+4) HOW TO BUILD AND INSTALL
+
+4.1 Get the code
+    git clone https://github.com/GOST-Capstone-2026/usdr-gost-capstone.git
+    cd usdr-gost-capstone
+
+4.2 Make the settings files
+    Copy packages/server/.env.example to packages/server/.env
+    Copy packages/client/.env.example to packages/client/.env
+    In packages/server/.env, set:
+        POSTGRES_URL=postgresql://postgres:password123@postgres:5432/usdr_grants
+        POSTGRES_TEST_URL=postgresql://postgres:password123@postgres:5432/usdr_grants_test
+        AI_PROVIDER=mock
+    AI_PROVIDER=mock uses a free fake AI, so you don't need an AI key to build or
+    test. Every setting is explained in docs/secrets-and-configuration.md.
+    Never commit the .env file.
+
+4.3 Add your LocalStack token (each new terminal)
+    PowerShell:
+        $env:LOCALSTACK_AUTH_TOKEN = "<your token>"
+    Mac/Linux/Git Bash:
+        export LOCALSTACK_AUTH_TOKEN="<your token>"
+    More detail: docs/localstack-setup.md
+
+4.4 Start the containers
+    docker compose up -d
+    docker compose ps
+    Expected: gost-app, gost-frontend, gost-postgres, gost-localstack_main and
+    gost-mailpit are all running. The first run takes a while to build.
+
+4.5 Install packages and set up the database
+    docker compose exec app yarn
+    docker compose exec app yarn db:seed
+    docker compose restart app
+    db:seed creates the database tables and two test users:
+    admin@example.com and staff@example.com.
+
+4.6 Download the matching model (one time)
+    docker exec gost-app sh -lc 'cd /app && node packages/server/src/scripts/rehearseSemanticRanking.js --download-model'
+    This downloads the pinned model and checks its checksums. Grant matching
+    needs it.
+
+4.7 Load the 11 demo grants (real Grants.gov listings)
+    docker exec gost-app sh -lc 'cd /app/packages/server && yarn demo:load'
+    Expected: "demo grants now in db: 11 of 11". Safe to run again, it never
+    makes duplicates.
+    (Optional) To load them every time the app starts, set
+    LOAD_DEMO_OPPORTUNITIES=true in packages/server/.env.
+
+4.8 Open the app
+    Website:       http://localhost:8080
+    Login emails:  http://localhost:8025 (Mailpit)
+    Enter admin@example.com on the login page, then open the login link from
+    the email in Mailpit.
+
+
+5) EACH PART OF THE SYSTEM: BUILD, INSTALL AND TEST
+
+All parts are built by step 4. Below is how to check each one works. Run the
+test commands inside the app container, always with AI_PROVIDER=mock:
+    docker exec gost-app sh -lc 'cd /app/packages/server && AI_PROVIDER=mock <command>'
+Expected results for every command are in test.txt.
+
+- Grants.gov data (Allison)
+    Loaded in step 4.7. Test: yarn test:lib (includes grant ingest tests).
+    To fetch newer listings: python prepare_demo_opportunities.py, then
+    yarn demo:load. See docs/g32-doc03-grants-gov-source-and-refresh.md.
+
+- Organization profile, eligibility screening, grant matching and match
+  explanations (Connor)
+    Built in step 4 (needs the model from 4.6). Test: yarn test:apis and
+    yarn eval:snapshot (all 8 gates should PASS).
+
+- AI adapter and AI audit log (Allison)
+    Built in step 4. Test: yarn test:ai.
+    To use real AI instead of the fake one, set AI_PROVIDER=coecs plus
+    COECS_API_KEY and COECS_BASE_URL in .env (needs an FAU CoECS key).
+    Real AI calls cost money, so tests should stay on mock.
+
+- PDF reading, grant brief and compliance checklist (Anthony)
+    Built in step 4. Uses the grant-documents bucket that LocalStack creates on
+    startup. Test: yarn test:lib and yarn test:apis. By hand: open a grant,
+    upload data/hud-sample-notice.pdf and choose Start Analysis.
+
+- Portfolio and deadline tracker (Manuel)
+    Built in step 4. Test: yarn test:apis, and the website tests:
+    docker exec gost-app sh -lc 'cd /app/packages/client && npx vitest --run'
+
+- Security, failure handling and evaluation (Allison)
+    Test: yarn test:isolation, yarn test:failures, yarn test:eval,
+    yarn eval:faithfulness --self-check, yarn verify:prototype --demo-date 2026-12-04 --db
+
+
+6) TEST DATA
+
+All test data is in the data/ folder and in the repo (see data/README.txt):
+- demo-opportunities.json: the 11 demo grants (loaded in step 4.7)
+- matching-fixtures.json: 77 hand-reviewed matching cases (used by eval:snapshot)
+- faithfulness-fixtures.json: 12 grant notices with correct answers (used by
+  eval:faithfulness)
+- hud-sample-notice.pdf: a real grant PDF to upload in the app
+
+
+7) COMMON PROBLEMS
+
+- LocalStack exits right away: the auth token is missing. Redo step 4.3 in the
+  same terminal, then docker compose up -d again.
+- Website is blank: run docker compose exec app yarn db:migrate, then
+  docker compose restart app.
+- A test times out on its first run after starting Docker: run it again, the
+  database is still warming up.
+- Tests fail with AI errors: AI_PROVIDER=mock was left off the command.
+- To start over: docker compose down, then docker compose up -d.
+  (Don't add -v unless you want to erase the database.)
+- More help: docker/README.md and docs/getting-started.md
