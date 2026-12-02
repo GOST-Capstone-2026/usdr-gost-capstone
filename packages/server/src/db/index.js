@@ -1263,17 +1263,22 @@ async function createInitialChecklistItems({ documentId, items }) {
     });
 }
 
-// A candidate matches an existing item (AN-17 follow-up) either by its current description, or
-// by its original source citation, each compared exactly aside from case and whitespace (AN-17
-// follow-up, Connor's fifth report on pull request #57: fuzzy matching on either side kept
-// finding new ways to merge two different obligations, so a retry item is now only skipped when
-// one of these matches exactly; anything less certain is kept for a person to review). The
-// description check alone misses a retry's exact repeat of an item a person has since reworded:
-// editing only ever changes description, due date, and notes, never sources, so the original AI
-// citation is still there to recognize it by, as long as the retry quotes that same text again.
+// A candidate matches an existing item (AN-17 follow-up) only when its description, due date,
+// AND original source citation all agree with it exactly, aside from case and whitespace on the
+// text (AN-17 follow-up, Connor's sixth report on pull request #57: a single sentence can state
+// two separate deadlines, so two genuinely different obligations can end up citing the exact
+// same excerpt; matching on the citation alone, as the previous round did, let the second one be
+// wrongly skipped as a duplicate of the first). Requiring the due date to agree too catches
+// exactly that case, since two obligations that share a citation this way still almost always
+// have different deadlines. existing.due_date (not existing.dueDate) because this side always
+// comes straight from storage's own column names, never through createChecklistItem's camelCase
+// shape the way candidate does.
 function isLikelyDuplicateChecklistItem(existing, candidate) {
-    if (describesSameObligation(existing.description, candidate.description)) {
-        return true;
+    if (!describesSameObligation(existing.description, candidate.description)) {
+        return false;
+    }
+    if ((existing.due_date || null) !== (candidate.dueDate || null)) {
+        return false;
     }
     return (existing.sources || []).some((existingSource) => (candidate.sources || []).some(
         (candidateSource) => describesSameObligation(existingSource.excerpt, candidateSource.excerpt),

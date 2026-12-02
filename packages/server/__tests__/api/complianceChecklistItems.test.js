@@ -612,12 +612,14 @@ describe('addMissingChecklistItems (AN-17 follow-up retry behavior)', () => {
             documentId,
             items: [
                 buildChecklistItem({
-                    // Same category and cited page as the existing item: treated as the same
-                    // obligation the first run already found, not added again.
+                    // Same description, due date, and cited excerpt as the existing item (AN-17
+                    // follow-up, Connor's sixth report on pull request #57: all three must now
+                    // agree to be treated as the same obligation the first run already found),
+                    // so it is not added again.
                     category: 'reporting',
                     description: 'Submit quarterly performance reports within 30 days after each quarter.',
                     found: true,
-                    sources: [{ documentId, pageNumber: 1, excerpt: 'Quarterly reports must be submitted...' }],
+                    sources: [{ documentId, pageNumber: 1, excerpt: 'Quarterly reports are due...' }],
                 }),
                 buildChecklistItem({
                     // A different category and page: the obligation the first, incomplete run
@@ -648,11 +650,12 @@ describe('addMissingChecklistItems (AN-17 follow-up retry behavior)', () => {
             items: [
                 buildChecklistItem({
                     category: 'recordRetention',
-                    // Same text as the saved "Retain records for three years after closeout.",
-                    // aside from case and whitespace: an exact repeat, so it is skipped.
+                    // Same description and cited excerpt as the saved recordRetention item,
+                    // aside from case and whitespace, and the same (absent) due date: an exact
+                    // repeat on all three, so it is skipped.
                     description: '  RETAIN RECORDS for three years   after closeout.',
                     found: true,
-                    sources: [{ documentId, pageNumber: 5, excerpt: 'different excerpt, same page' }],
+                    sources: [{ documentId, pageNumber: 5, excerpt: '  records must be retained   for three years' }],
                 }),
             ],
         });
@@ -741,10 +744,12 @@ describe('addMissingChecklistItems (distinguishes two obligations sharing a page
             documentId,
             items: [
                 buildChecklistItem({
-                    // Same obligation as the item already on file, reworded: the chunk that
-                    // already succeeded on the first, incomplete run finding it again.
+                    // Same description and cited excerpt as the item already on file (AN-17
+                    // follow-up, Connor's sixth report on pull request #57: both, plus the due
+                    // date, must now agree): the chunk that already succeeded on the first,
+                    // incomplete run finding it again.
                     category: 'submission',
-                    description: 'Submit the signed SF-424 application form in ink, not a copy.',
+                    description: 'Submit the original signed SF-424 application form with an original ink signature.',
                     found: true,
                     sources: [{ documentId, pageNumber: 8, excerpt: 'Submit the signed SF-424...' }],
                 }),
@@ -796,7 +801,13 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
         server.stop();
     });
 
-    it('recognizes an item by its original source citation, worded exactly the same way, after a person has reworded the description past recognition', async () => {
+    // AN-17 follow-up, Connor's sixth report on pull request #57: recognizing an item by its
+    // citation alone, regardless of its description, is no longer enough on its own; the skip
+    // rule now also requires the description (and due date) to agree. A reworded description is
+    // kept for review even when the retry quotes the exact same sentence the edited item's own
+    // citation does, while the edited item's own edits and verification are left exactly as they
+    // were.
+    it('keeps a retry item whose description no longer matches an edited item, even when the citation is quoted exactly the same way', async () => {
         const [edited] = await knex('checklist_items').insert({
             document_id: documentId,
             category: 'reporting',
@@ -816,21 +827,22 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
                     description: 'Submit quarterly performance reports to the awarding agency within 30 days after each quarter.',
                     found: true,
                     // Quotes the document the same way the original run did, aside from case and
-                    // whitespace: an exact repeat of the citation, so it is recognized even though
-                    // the description above no longer resembles it at all.
+                    // whitespace, but the description above no longer resembles the edited
+                    // item's at all, so this is no longer recognized as the same obligation.
                     sources: [{ documentId, pageNumber: 3, excerpt: '  QUARTERLY performance reports are due within 30 days   after each quarter.' }],
                 }),
             ],
         });
 
-        expect(saved).to.deep.equal([]);
+        expect(saved).to.have.length(1);
 
         const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
-        expect(allItems).to.have.length(1);
-        expect(allItems[0].id).to.equal(edited.id);
-        expect(allItems[0].description).to.equal(edited.description);
-        expect(allItems[0].verification_status).to.equal('verified');
-        expect(allItems[0].version).to.equal(edited.version);
+        const page3Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 3));
+        expect(page3Items).to.have.length(2);
+        const unchangedEdited = page3Items.find((item) => item.id === edited.id);
+        expect(unchangedEdited.description).to.equal(edited.description);
+        expect(unchangedEdited.verification_status).to.equal('verified');
+        expect(unchangedEdited.version).to.equal(edited.version);
     });
 
     // AN-17 follow-up, Connor's fifth report on pull request #57: a retry's own quote of the same
@@ -914,10 +926,11 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
             documentId,
             items: [
                 buildChecklistItem({
-                    // The chunk that already succeeded on the first, incomplete run finding the
-                    // quarterly report again: a true duplicate of the item already on file.
+                    // Same description and cited excerpt as the item already on file (AN-17
+                    // follow-up, Connor's sixth report on pull request #57): the chunk that
+                    // already succeeded on the first, incomplete run finding it again.
                     category: 'reporting',
-                    description: 'Submit the quarterly financial report for 2026 within 30 days of each quarter end.',
+                    description: 'Submit the quarterly financial report for 2026 within 30 days after the end of each quarter.',
                     found: true,
                     sources: [{ documentId, pageNumber: 12, excerpt: 'The quarterly financial report for 2026 is due within 30 days.' }],
                 }),
@@ -959,10 +972,11 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
             documentId,
             items: [
                 buildChecklistItem({
-                    // The chunk that already succeeded on the first, incomplete run finding the
-                    // quarterly report again: a true duplicate of the item already on file.
+                    // Same description and cited excerpt as the item already on file (AN-17
+                    // follow-up, Connor's sixth report on pull request #57): the chunk that
+                    // already succeeded on the first, incomplete run finding it again.
                     category: 'reporting',
-                    description: 'The quarterly financial report is due to the awarding agency within 30 days of each quarter.',
+                    description: 'Submit the quarterly financial report within 30 days after the end of each quarter.',
                     found: true,
                     sources: [{ documentId, pageNumber: 15, excerpt: 'The quarterly financial report is due within 30 days after each quarter.' }],
                 }),
@@ -1004,10 +1018,11 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
             documentId,
             items: [
                 buildChecklistItem({
-                    // The chunk that already succeeded on the first, incomplete run finding the
-                    // quarterly report again: a true duplicate of the item already on file.
+                    // Same description and cited excerpt as the item already on file (AN-17
+                    // follow-up, Connor's sixth report on pull request #57): the chunk that
+                    // already succeeded on the first, incomplete run finding it again.
                     category: 'reporting',
-                    description: 'The quarterly financial report is due to the awarding agency within 30 days of each quarter.',
+                    description: 'Submit the quarterly financial report within 30 days after the end of each quarter.',
                     found: true,
                     sources: [{ documentId, pageNumber: 21, excerpt: 'The quarterly financial report is due within 30 days after each quarter.' }],
                 }),
@@ -1037,9 +1052,11 @@ describe('addMissingChecklistItems (edited items and numeric deadlines)', () => 
 // candidate was removed entirely, since each attempt to tune it around a reported false positive
 // (shared boilerplate, a shared number, a shared or absent cadence term) just found a new one,
 // here a month-end report and a year-end report sharing the same day count. A candidate is now
-// skipped only when its description or a cited excerpt is the same text as an existing item's,
-// aside from case and whitespace; everything else is kept for a person to review. Isolated in its
-// own document for the same reason as the blocks above.
+// skipped only when its description, due date, AND a cited excerpt all match an existing item's
+// exactly, aside from case and whitespace on the text (AN-17 follow-up, Connor's sixth report:
+// requiring all three, not just one, closed a gap where two different obligations could share an
+// exact citation); anything less certain is kept for a person to review. Isolated in its own
+// document for the same reason as the blocks above.
 describe('addMissingChecklistItems (exact match only, fuzzy matching removed)', () => {
     const agencyId = 0;
     let server;
@@ -1113,9 +1130,11 @@ describe('addMissingChecklistItems (exact match only, fuzzy matching removed)', 
             items: [
                 buildChecklistItem({
                     category: 'reporting',
+                    // Description and cited excerpt both match exactly, aside from case and
+                    // whitespace, and the due date matches too (both absent).
                     description: '  submit THE report within 30 days   after each month ends.',
                     found: true,
-                    sources: [{ documentId, pageNumber: 31, excerpt: 'a different excerpt entirely' }],
+                    sources: [{ documentId, pageNumber: 31, excerpt: '  THE REPORT is due within 30 days   after each month ends.' }],
                 }),
             ],
         });
@@ -1124,5 +1143,56 @@ describe('addMissingChecklistItems (exact match only, fuzzy matching removed)', 
         const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
         const page31Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 31));
         expect(page31Items).to.have.length(1);
+    });
+
+    // Connor's sixth report on pull request #57: a single sentence can state two separate
+    // deadlines, so two genuinely different obligations can cite the exact same excerpt.
+    // Matching on the citation alone, as the previous round did, wrongly skipped the second one;
+    // the skip rule now also requires the description and due date to agree.
+    it('keeps two distinct obligations that cite the same sentence, since their descriptions and due dates differ', async () => {
+        const sharedExcerpt = 'Submit the mid-year report by June 30, 2026, and the year-end report by December 31, 2026.';
+        const [midYear] = await knex('checklist_items').insert({
+            document_id: documentId,
+            category: 'reporting',
+            description: 'Submit the mid-year report.',
+            found: true,
+            due_date: '2026-06-30',
+            sources: JSON.stringify([{ documentId, pageNumber: 40, excerpt: sharedExcerpt }]),
+        }).returning('*');
+
+        const saved = await db.addMissingChecklistItems({
+            documentId,
+            items: [
+                buildChecklistItem({
+                    // The chunk that already succeeded on the first, incomplete run finding the
+                    // mid-year report again: a true duplicate, matching on description, due date,
+                    // and citation all at once.
+                    category: 'reporting',
+                    description: 'Submit the mid-year report.',
+                    found: true,
+                    dueDate: '2026-06-30',
+                    sources: [{ documentId, pageNumber: 40, excerpt: sharedExcerpt }],
+                }),
+                buildChecklistItem({
+                    // The year-end report: a genuinely different obligation that happens to cite
+                    // the exact same sentence, since that sentence states both deadlines at once.
+                    category: 'reporting',
+                    description: 'Submit the year-end report.',
+                    found: true,
+                    dueDate: '2026-12-31',
+                    sources: [{ documentId, pageNumber: 40, excerpt: sharedExcerpt }],
+                }),
+            ],
+        });
+
+        expect(saved).to.have.length(1);
+        expect(saved[0].description).to.equal('Submit the year-end report.');
+
+        const allItems = await db.getChecklistItemsForDocument({ documentId, agencyId });
+        const page40Items = allItems.filter((item) => item.sources.some((source) => source.pageNumber === 40));
+        expect(page40Items).to.have.length(2);
+        const unchangedMidYear = page40Items.find((item) => item.id === midYear.id);
+        expect(unchangedMidYear.description).to.equal(midYear.description);
+        expect(unchangedMidYear.due_date).to.equal('2026-06-30');
     });
 });
