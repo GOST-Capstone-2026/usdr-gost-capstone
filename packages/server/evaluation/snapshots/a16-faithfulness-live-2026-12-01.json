@@ -1,0 +1,2822 @@
+{
+  "evaluation": "a16-faithfulness",
+  "mode": "live",
+  "generatedAt": "2026-12-01T20:38:50.356Z",
+  "fixtures": "faithfulness-v1",
+  "promptVersion": "grant-brief-v1",
+  "targets": {
+    "supportedFactRate": 0.9,
+    "inventedFacts": 0,
+    "unparsedChunks": 0,
+    "aiErrors": 0
+  },
+  "targetResults": {
+    "supportedFactRate": true,
+    "inventedFacts": true,
+    "unparsedChunks": true,
+    "aiErrors": true
+  },
+  "summary": {
+    "documents": 12,
+    "chunks": 12,
+    "unparsedChunks": 0,
+    "aiErrors": 0,
+    "facts": 185,
+    "supportedFacts": 181,
+    "supportedFactRate": 0.9783783783783784,
+    "problemCounts": {
+      "EXCERPT_ON_PAGE": 4
+    },
+    "answerKey": {
+      "outcomes": {
+        "correct": 53,
+        "wrong": 1,
+        "correctlyEmpty": 4
+      },
+      "byField": {
+        "purpose": {
+          "correct": 11
+        },
+        "eligibility": {
+          "correct": 11,
+          "correctlyEmpty": 1
+        },
+        "fundingRange": {
+          "wrong": 1,
+          "correct": 8,
+          "correctlyEmpty": 2
+        },
+        "costShare": {
+          "correct": 11,
+          "correctlyEmpty": 1
+        },
+        "keyDates": {
+          "correct": 12
+        }
+      },
+      "recall": 0.9814814814814815,
+      "inventedFacts": 0,
+      "wrongValues": 1
+    },
+    "usage": {
+      "inputTokens": 9399,
+      "outputTokens": 10702
+    }
+  },
+  "checklist": null,
+  "documents": [
+    {
+      "id": "listing-364009",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 646,
+        "outputTokens": 884
+      },
+      "facts": 12,
+      "supportedFacts": 12,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "wrong"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-364009",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Provide funding to eligible entities for projects seeking to improve safety of the traveling public by reducing wildlife-vehicle collisions and improve habitat connectivity for terrestrial and aquatic species.",
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 2,
+              "excerpt": "The purpose of the WCPP is to provide funding to eligible entities for projects seeking to improve safety of the traveling public by reducing the number of wildlife-vehicle collisions (WVC) and, in doing so, improve habitat connectivity for terrestrial and aquatic species."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": null,
+          "maximumAmountCents": null,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 2,
+              "excerpt": "However, as stated in the NOFO, there are no minimum or maximum award sizes."
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-09-30",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Sep 30, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-11-16",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Nov 16, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2026-12-16",
+            "sources": [
+              {
+                "documentId": "listing-364009",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Dec 16, 2026"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [],
+        "notFoundFields": [
+          "keyRequirements"
+        ],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:37:38.398Z"
+      }
+    },
+    {
+      "id": "listing-364037",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 645,
+        "outputTokens": 825
+      },
+      "facts": 13,
+      "supportedFacts": 13,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-364037",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Support state, local, and tribal government efforts to reduce wasteful spending and inefficient uses of funds across justice system operations and redirect that funding to target crime and other public safety and/or justice system challenges.",
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 2,
+              "excerpt": "This opportunity will support state, local, and tribal government efforts to reduce wasteful spending and inefficient uses of funds across justice system operations and redirect that funding to target crime and other public safety and/or justice system challenges."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 0,
+          "maximumAmountCents": 400000000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $4,000,000\nAward Floor: $0"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-10-07",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Oct 7, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-11-20",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Nov 20, 2026"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": false,
+          "description": "No cost sharing or matching requirement.",
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Applicants should propose projects that address one or more urgent local justice system challenge.",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 2,
+                "excerpt": "Applicants should propose projects that address one or more urgent local justice system challenge."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Applicants should use existing data and information to identify the specific challenges they will focus on and how they will refocus resources on the strategies and populations most likely to reduce crime.",
+            "sources": [
+              {
+                "documentId": "listing-364037",
+                "pageNumber": 2,
+                "excerpt": "Applicants should use existing data and information to identify the specific challenges they will focus on and how they will refocus resources on the strategies and populations most likely to reduce crime."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:37:43.867Z"
+      }
+    },
+    {
+      "id": "listing-364035",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 627,
+        "outputTokens": 557
+      },
+      "facts": 11,
+      "supportedFacts": 11,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-364035",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Support the development, improvement, and/or implementation of emergency planning activities for state, Tribal, county, and local juvenile justice residential facilities.",
+          "sources": [
+            {
+              "documentId": "listing-364035",
+              "pageNumber": 2,
+              "excerpt": "This opportunity will support the development, improvement, and/or implementation of emergency planning activities for state, Tribal, county, and local juvenile justice residential facilities."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "County governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "Special district governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "State governments"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 0,
+          "maximumAmountCents": 25000000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-364035",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $250,000\nAward Floor: $0"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-10-07",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Oct 7, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-11-16",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Nov 16, 2026"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": false,
+          "description": "No cost sharing or matching requirement.",
+          "sources": [
+            {
+              "documentId": "listing-364035",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Emergency planning activities should prepare facilities to prioritize the safety and well-being of youth and staff, keep families informed, continue operations, and reduce risk to the facility during and after an emergency.",
+            "sources": [
+              {
+                "documentId": "listing-364035",
+                "pageNumber": 2,
+                "excerpt": "Emergency planning activities should prepare facilities to prioritize the safety and well-being of youth and staff, keep families informed, continue operations, and reduce risk to the facility during and after an emergency."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:37:48.483Z"
+      }
+    },
+    {
+      "id": "listing-363696",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 697,
+        "outputTokens": 793
+      },
+      "facts": 17,
+      "supportedFacts": 17,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correctlyEmpty"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-363696",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Award grants to eligible organizations that engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities.",
+          "sources": [
+            {
+              "documentId": "listing-363696",
+              "pageNumber": 2,
+              "excerpt": "AmeriCorps grants are awarded to eligible organizations that engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "County governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Public and State controlled institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Public and State controlled institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal organizations (other than Federally recognized tribal governments)",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal organizations (other than Federally recognized tribal governments)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Private institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Private institutions of higher education"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": false,
+          "minimumAmountCents": null,
+          "maximumAmountCents": null,
+          "currency": "USD",
+          "sources": []
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-08-28",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Aug 28, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2027-01-13",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Jan 13, 2027"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2027-01-14",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Jan 14, 2027"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-363696",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Eligible organizations must engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities.",
+            "sources": [
+              {
+                "documentId": "listing-363696",
+                "pageNumber": 2,
+                "excerpt": "AmeriCorps grants are awarded to eligible organizations that engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [
+          "fundingRange"
+        ],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:37:54.171Z"
+      }
+    },
+    {
+      "id": "listing-361418",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 704,
+        "outputTokens": 1293
+      },
+      "facts": 17,
+      "supportedFacts": 16,
+      "problems": [
+        {
+          "field": "purpose",
+          "index": null,
+          "code": "EXCERPT_ON_PAGE"
+        }
+      ],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-361418",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Provide funding for the fee simple acquisition of private forest land in portions of the Lake Superior Basin of Michigan and Wisconsin, with an additional focus on protecting, enhancing, and increasing the resilience of habitats necessary for native aquatic and terrestrial species important to the Lake Superior ecosystem.",
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "Federally recognized Indian Tribes, local government entities, and nonprofit organizations that are qualified to acquire and manage land may apply for up to $1,000,000 for the fee simple acquisition of private forest land in portions of the Lake Superior Basin of Michigan and Wisconsin. An additional focus of this opportunity is to protect, enhance and increase resilience of habitats necessary for sustaining native aquatic and terrestrial species important to the Lake Superior ecosystem."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: County governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal governments (Federally recognized); City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: County governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal governments (Federally recognized); City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: County governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal governments (Federally recognized); City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: County governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal governments (Federally recognized); City or township governments"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": null,
+          "maximumAmountCents": 100000000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $1,000,000"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-07-22",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Jul 22, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-12-08",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Dec 8, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2027-01-07",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Jan 7, 2027"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Applicants must be qualified to acquire and manage land.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "Federally recognized Indian Tribes, local government entities, and nonprofit organizations that are qualified to acquire and manage land may apply"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Funding is for the fee simple acquisition of private forest land in portions of the Lake Superior Basin of Michigan and Wisconsin.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "may apply for up to $1,000,000 for the fee simple acquisition of private forest land in portions of the Lake Superior Basin of Michigan and Wisconsin."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Projects must involve forested properties at least five acres in size.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "Projects submitted for funding consideration must be forested properties at least five acres in size"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Properties must be threatened by conversion to non-forest uses.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "that are threatened by conversion to non-forest uses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Properties must provide community benefits, including economic, environmental, educational, and recreational benefits.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "and that provide community benefits including economic, environmental, educational, and recreational benefits."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "An additional focus is protecting, enhancing, and increasing the resilience of habitats necessary for sustaining native aquatic and terrestrial species important to the Lake Superior ecosystem.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "An additional focus of this opportunity is to protect, enhance and increase resilience of habitats necessary for sustaining native aquatic and terrestrial species important to the Lake Superior ecosystem."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Competitive proposals will demonstrate exceptional public benefits, meaningful community engagement, and strategic contributions to terrestrial habitat connectivity within the defined Terrestrial Habitat Connectivity Pilot Area.",
+            "sources": [
+              {
+                "documentId": "listing-361418",
+                "pageNumber": 2,
+                "excerpt": "Competitive proposals will be those that demonstrate exceptional public benefits, meaningful community engagement, and strategic contributions to terrestrial habitat connectivity within the defined Terrestrial Habitat Connectivity Pilot Area."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:04.137Z"
+      }
+    },
+    {
+      "id": "listing-362034",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 733,
+        "outputTokens": 882
+      },
+      "facts": 21,
+      "supportedFacts": 21,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-362034",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Support workforce development, seafood safety and management, technological innovation, consumer outreach and education, regionally specific fishery management, and seafood supply-chain partnerships to increase the sustainability and competitiveness of Alaska's marine community.",
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 2,
+              "excerpt": "This announcement supports Executive Order 14276, Restoring America’s Seafood Competitiveness, by soliciting projects that support: workforce development for marine-related professions in marine science, aquaculture/mariculture, and maritime operations; enhancing seafood safety and management through training in seafood best practices, marketing, and fishery management; technological innovation in fishing practices; outreach and education for consumers on quality and sustainability of wild caught fish or products farmed through aquaculture/mariculture; enhanced regionally-specific management of fishery resources based on local knowledge; and strengthening the seafood supply chain through partnerships with industry, researchers, and community organizations to build relationships that increase the sustainability and competitiveness of the marine community in Alaska."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Special district governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Private institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Private institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Public and State controlled institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Public and State controlled institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Small businesses",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "County governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "For profit organizations other than small businesses",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "For profit organizations other than small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal organizations (other than Federally recognized tribal governments)",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal organizations (other than Federally recognized tribal governments)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Individuals",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Individuals"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 1500000,
+          "maximumAmountCents": 7500000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $75,000\nAward Floor: $15,000"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-04-23",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Apr 23, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2028-05-01",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: May 1, 2028"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2028-05-31",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: May 31, 2028"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": false,
+          "description": "No cost sharing or matching requirement.",
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Proposed projects must be conducted in Alaska.",
+            "sources": [
+              {
+                "documentId": "listing-362034",
+                "pageNumber": 2,
+                "excerpt": "Proposed projects must be conducted in Alaska."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:09.943Z"
+      }
+    },
+    {
+      "id": "listing-363856",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 562,
+        "outputTokens": 679
+      },
+      "facts": 8,
+      "supportedFacts": 8,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-363856",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Promote State and Federal cooperation in listed species conservation by leveraging funds to acquire specific parcels of land, through fee simple or conservation easement, in support of U.S. Fish and Wildlife Service-approved recovery plans and outlines.",
+          "sources": [
+            {
+              "documentId": "listing-363856",
+              "pageNumber": 2,
+              "excerpt": "Recovery Land Acquisition grants promote State and Federal cooperation in listed species conservation by leveraging funds to acquire specific parcels of land, through fee simple or conservation easement, in support of U.S. Fish and Wildlife Service (FWS)-approved recovery plans and outlines."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-363856",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: State governments"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 1000000,
+          "maximumAmountCents": 1416200000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-363856",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $14,162,000\nAward Floor: $10,000"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-09-14",
+            "sources": [
+              {
+                "documentId": "listing-363856",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Sep 14, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-11-20",
+            "sources": [
+              {
+                "documentId": "listing-363856",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Nov 20, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2026-11-27",
+            "sources": [
+              {
+                "documentId": "listing-363856",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Nov 27, 2026"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-363856",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Funds are used to acquire specific parcels of land through fee simple or conservation easement in support of U.S. Fish and Wildlife Service-approved recovery plans and outlines.",
+            "sources": [
+              {
+                "documentId": "listing-363856",
+                "pageNumber": 2,
+                "excerpt": "leveraging funds to acquire specific parcels of land, through fee simple or conservation easement, in support of U.S. Fish and Wildlife Service (FWS)-approved recovery plans and outlines."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:15.385Z"
+      }
+    },
+    {
+      "id": "listing-363151",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 592,
+        "outputTokens": 874
+      },
+      "facts": 11,
+      "supportedFacts": 8,
+      "problems": [
+        {
+          "field": "purpose",
+          "index": null,
+          "code": "EXCERPT_ON_PAGE"
+        },
+        {
+          "field": "eligibility",
+          "index": 3,
+          "code": "EXCERPT_ON_PAGE"
+        },
+        {
+          "field": "eligibility",
+          "index": 4,
+          "code": "EXCERPT_ON_PAGE"
+        }
+      ],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-363151",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "To better align the delivery of FMA flood mitigation funding to the disaster survivor experience and reduce or eliminate the risk of repetitive flood damage to buildings and structures insured under the National Flood Insurance Program.",
+          "sources": [
+            {
+              "documentId": "listing-363151",
+              "pageNumber": 2,
+              "excerpt": "FMA Swift Current aims to better align the delivery of FMA flood mitigation funding to the disaster survivor experience. The FMA grant program makes federal funds available to states, U.S. territories, federally recognized Indian/Native American Tribal Governments, and local governments to reduce or eliminate the risk of repetitive flood damage to buildings and structures insured under the National Flood Insurance Program (NFIP), and within NFIP-participating communities."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Native American tribal governments (Federally recognized); Others (see text field entitled \"Additional Information on Eligibility\" for clarification); State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Native American tribal governments (Federally recognized); Others (see text field entitled \"Additional Information on Eligibility\" for clarification); State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Native American tribal governments (Federally recognized); Others (see text field entitled \"Additional Information on Eligibility\" for clarification); State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "U.S. territories",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 2,
+                "excerpt": "The FMA grant program makes federal funds available to states, U.S. territories, federally recognized Indian/Native American Tribal Governments, and local governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Local governments",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 2,
+                "excerpt": "The FMA grant program makes federal funds available to states, U.S. territories, federally recognized Indian/Native American Tribal Governments, and local governments"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": false,
+          "minimumAmountCents": null,
+          "maximumAmountCents": null,
+          "currency": "USD",
+          "sources": []
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-07-14",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Jul 14, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2028-01-31",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Jan 31, 2028"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2028-03-01",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Mar 1, 2028"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-363151",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Flood mitigation must address buildings and structures insured under the National Flood Insurance Program and within NFIP-participating communities.",
+            "sources": [
+              {
+                "documentId": "listing-363151",
+                "pageNumber": 2,
+                "excerpt": "to reduce or eliminate the risk of repetitive flood damage to buildings and structures insured under the National Flood Insurance Program (NFIP), and within NFIP-participating communities."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [
+          "fundingRange"
+        ],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:23.136Z"
+      }
+    },
+    {
+      "id": "listing-355417",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 921,
+        "outputTokens": 1432
+      },
+      "facts": 25,
+      "supportedFacts": 25,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-355417",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "To support Education and Research Centers focused on occupational safety and health training that provide interdisciplinary graduate and post-graduate training, research training, continuing education, and outreach.",
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 2,
+              "excerpt": "The National Institute for Occupational Safety and Health (NIOSH), Centers for Disease Control and Prevention (CDC), invites grant applications for Education and Research Centers (ERCs) that are focused on occupational safety and health training."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Public and State controlled institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Public and State controlled institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Special district governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Independent school districts",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Independent school districts"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Unrestricted (i.e., open to any type of entity above), subject to any clarification in text field entitled \"Additional Information on Eligibility\"",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Unrestricted (i.e., open to any type of entity above), subject to any clarification in text field entitled \"Additional Information on Eligibility\""
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "For profit organizations other than small businesses",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "For profit organizations other than small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal organizations (other than Federally recognized tribal governments)",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal organizations (other than Federally recognized tribal governments)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Public housing authorities/Indian housing authorities",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Public housing authorities/Indian housing authorities"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "County governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Small businesses",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Private institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Private institutions of higher education"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 450000000,
+          "maximumAmountCents": 900000000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $9,000,000\nAward Floor: $4,500,000"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2024-10-07",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Oct 7, 2024"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2028-10-26",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Oct 26, 2028"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2028-11-25",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Nov 25, 2028"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": false,
+          "description": "Cost sharing or matching is not required.",
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Education and Research Centers must be focused on occupational safety and health training.",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 2,
+                "excerpt": "invites grant applications for Education and Research Centers (ERCs) that are focused on occupational safety and health training"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "ERCs provide high-quality interdisciplinary graduate and post-graduate training, research training, continuing education, and outreach in core occupational safety and health disciplines and allied disciplines.",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 2,
+                "excerpt": "ERCs are academic institutions that provide high-quality interdisciplinary graduate and post-graduate training, research training, continuing education, and outreach in the core occupational safety and health disciplines of industrial hygiene, occupational health nursing, occupational medicine, and occupational safety, as well as allied disciplines."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Research and research training are integral components of ERCs.",
+            "sources": [
+              {
+                "documentId": "listing-355417",
+                "pageNumber": 2,
+                "excerpt": "Research and research training are integral components of ERCs, with ERC faculty and NIOSH trainees conducting research on issues related to the NIOSH National Occupational Research Agenda (NORA) and emerging issues to advance the field of occupational safety and health."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:31.919Z"
+      }
+    },
+    {
+      "id": "listing-363815",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 1739,
+        "outputTokens": 1425
+      },
+      "facts": 30,
+      "supportedFacts": 30,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-363815",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Advance promising chemical technologies that utilize alternative feedstocks through multiple levels of maturity and, in some cases, to pre-pilot scale.",
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "The goal of this Notice of Funding Opportunity (NOFO) is to advance promising chemical technologies that utilize alternative feedstocks through multiple levels of maturity and, in some cases, to pre-pilot scale."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal organizations (other than Federally recognized tribal governments)",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal organizations (other than Federally recognized tribal governments)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "For profit organizations other than small businesses",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "For profit organizations other than small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "State governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Individuals",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Individuals"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "County governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Public and State controlled institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Public and State controlled institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Private institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Private institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Independent school districts",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Independent school districts"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Small businesses",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Public housing authorities/Indian housing authorities",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Public housing authorities/Indian housing authorities"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Special district governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 200000000,
+          "maximumAmountCents": 2000000000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $20,000,000\nAward Floor: $2,000,000"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-09-04",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Sep 4, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Concept Paper due date",
+            "date": "2026-10-09",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "The required Concept Paper due date for this NOFO is 10/09/2026 at 5PM ET."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-12-01",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Dec 1, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Full Application due date",
+            "date": "2026-12-01",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "The Full Application due date for this NOFO is 12/01/2026 at 5PM ET."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2026-12-31",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Dec 31, 2026"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Target chemicals should have global annual markets or potential markets of at least 1 million metric tons.",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "Updated Section III.D. Key Requirements and Section III.F. Applications Specifically Not of Interest to specify that target chemicals should have global annual markets or potential markets of at least 1 million metric tons."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Letters of Commitment are to be submitted with Stage 1 applications.",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "Added a clause in Section III.D indicating that LOCs are to be submitted with Stage 1 applications."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "A Concept Paper is required and is due October 9, 2026 at 5 PM ET.",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "The required Concept Paper due date for this NOFO is 10/09/2026 at 5PM ET."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "The Full Application is due December 1, 2026 at 5 PM ET.",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "The Full Application due date for this NOFO is 12/01/2026 at 5PM ET."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Topic Area 2 projects should aim to advance their technology to design, construct, and operate pre-pilot scale facilities.",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "Projects applying to Topic Area 2 should aim to advance their technology to design, construct, and operate pre-pilot scale facilities."
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Late applications will only be accepted when the applicant encountered technical difficulties beyond their control, contacted the eXCHANGE helpdesk for assistance, and submitted the application through eXCHANGE within 24 hours of the posted deadline.",
+            "sources": [
+              {
+                "documentId": "listing-363815",
+                "pageNumber": 2,
+                "excerpt": "DOE will only accept late applications when the Applicant has a) encountered technical difficulties beyond their control; b) has contacted the eXCHANGE helpdesk for assistance; and c) has submitted the application through eXCHANGE within 24 hours of the NOFO's posted deadline."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:41.033Z"
+      }
+    },
+    {
+      "id": "listing-364026",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 651,
+        "outputTokens": 864
+      },
+      "facts": 19,
+      "supportedFacts": 19,
+      "problems": [],
+      "grades": [
+        {
+          "field": "purpose",
+          "outcome": "correct"
+        },
+        {
+          "field": "eligibility",
+          "outcome": "correct"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correct"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correct"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "listing-364026",
+        "runId": 0,
+        "purpose": {
+          "found": true,
+          "value": "Advance the scientific and technological maturity of silicon carbide cladding for nuclear fuel rods for future use in commercial light water reactors.",
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 2,
+              "excerpt": "The objective of this program is to advance the scientific and technological maturity of silicon carbide cladding for nuclear fuel rods for future use in commercial light water reactors."
+            }
+          ]
+        },
+        "eligibility": [
+          {
+            "found": true,
+            "value": "Special district governments",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Eligible Applicants: Special district governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "County governments",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "County governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal governments (Federally recognized)",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal governments (Federally recognized)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Public and State controlled institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Public and State controlled institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Native American tribal organizations (other than Federally recognized tribal governments)",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Native American tribal organizations (other than Federally recognized tribal governments)"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "City or township governments",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "City or township governments"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Private institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Private institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "For profit organizations other than small businesses",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "For profit organizations other than small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "Small businesses",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Small businesses"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "value": "State governments",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "State governments"
+              }
+            ]
+          }
+        ],
+        "fundingRange": {
+          "found": true,
+          "minimumAmountCents": 0,
+          "maximumAmountCents": 6250000000,
+          "currency": "USD",
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 1,
+              "excerpt": "Award Ceiling: $62,500,000\nAward Floor: $0"
+            }
+          ]
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Posted Date",
+            "date": "2026-10-05",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Posted Date: Oct 5, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Close Date for Applications",
+            "date": "2026-12-07",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Close Date for Applications: Dec 7, 2026"
+              }
+            ]
+          },
+          {
+            "found": true,
+            "label": "Archive Date",
+            "date": "2027-01-06",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 1,
+                "excerpt": "Archive Date: Jan 6, 2027"
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": true,
+          "required": true,
+          "description": "Cost sharing or matching is required.",
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ]
+        },
+        "keyRequirements": [
+          {
+            "found": true,
+            "value": "Research, development, and fabrication of silicon carbide cladding specimens for research reactor insertion, irradiation, and post-irradiation examinations by 2030.",
+            "sources": [
+              {
+                "documentId": "listing-364026",
+                "pageNumber": 2,
+                "excerpt": "Research, development, and fabrication of Silicon Carbide cladding specimens for research reactor insertion, irradiation, and post-irradiation examinations by 2030."
+              }
+            ]
+          }
+        ],
+        "notFoundFields": [],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:47.894Z"
+      }
+    },
+    {
+      "id": "hud-pro-housing-sample",
+      "chunks": 1,
+      "unparsed": 0,
+      "aiError": null,
+      "usage": {
+        "inputTokens": 882,
+        "outputTokens": 194
+      },
+      "facts": 1,
+      "supportedFacts": 1,
+      "problems": [],
+      "grades": [
+        {
+          "field": "eligibility",
+          "outcome": "correctlyEmpty"
+        },
+        {
+          "field": "fundingRange",
+          "outcome": "correctlyEmpty"
+        },
+        {
+          "field": "costShare",
+          "outcome": "correctlyEmpty"
+        },
+        {
+          "field": "keyDates",
+          "outcome": "correct"
+        }
+      ],
+      "brief": {
+        "documentId": "hud-pro-housing-sample",
+        "runId": 0,
+        "purpose": {
+          "found": false,
+          "value": null,
+          "sources": []
+        },
+        "eligibility": [],
+        "fundingRange": {
+          "found": false,
+          "minimumAmountCents": null,
+          "maximumAmountCents": null,
+          "currency": "USD",
+          "sources": []
+        },
+        "keyDates": [
+          {
+            "found": true,
+            "label": "Application deadline",
+            "date": "2026-08-03",
+            "sources": [
+              {
+                "documentId": "hud-pro-housing-sample",
+                "pageNumber": 1,
+                "excerpt": "Applications are due by 11:59:59 PM Eastern Time on 08/03/2026."
+              }
+            ]
+          }
+        ],
+        "costShare": {
+          "found": false,
+          "required": null,
+          "description": "Not found in the processed notice.",
+          "sources": []
+        },
+        "keyRequirements": [],
+        "notFoundFields": [
+          "purpose",
+          "eligibility",
+          "fundingRange",
+          "costShare",
+          "keyRequirements"
+        ],
+        "verificationStatus": "unverified",
+        "model": null,
+        "promptVersion": "grant-brief-v1",
+        "generatedAt": "2026-12-01T20:38:50.347Z"
+      }
+    }
+  ]
+}
