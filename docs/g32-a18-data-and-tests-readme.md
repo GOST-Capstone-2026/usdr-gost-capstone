@@ -1,6 +1,6 @@
 # A-18: Data and test README
 
-Allison Cerna, Updated November 21, 2026
+Allison Cerna, updated December 1, 2026
 
 What data our project adds, where it came from, and how to run every test and evaluation.
 
@@ -22,6 +22,7 @@ All of it is in `packages/server/`.
 | `evaluation/faithfulness-fixtures.json` | 12 test notices with an answer key for AI summaries (A-16) | 11 built from the demo listings, plus 2 pages of a real HUD notice (`__tests__/fixtures/an08-sample.pdf`) |
 | `evaluation/snapshots/a14-integrated-*.json` | full eligibility, ranking and explanation results (A-14) | `yarn eval:snapshot` |
 | `evaluation/snapshots/a16-faithfulness-*.json` | AI summary faithfulness results (A-16) | `yarn eval:faithfulness` |
+| `evaluation/faithfulness-runs/*.json` | the AI's raw replies from the Dec 1 live A-16 run (brief and checklist) | live CoECS run, saved so it can be rescored for free |
 | `evaluation/headline-numbers.json` | the numbers for the poster, demo and video (A-15) | `yarn verify:prototype` |
 
 None of it has personal information. The listings are public, and the sample organizations are made up.
@@ -37,11 +38,14 @@ None of it has personal information. The listings are public, and the sample org
 | Command | What it tests | Expected |
 | --- | --- | --- |
 | `AI_PROVIDER=mock yarn test:eval` | evaluation metrics, A-11 cases, explanation checks (A-14), faithfulness checks (A-16) | 62 passing |
-| `AI_PROVIDER=mock yarn test:failures` | outside services failing and bad AI output (A-17) | 35 passing |
+| `AI_PROVIDER=mock yarn test:failures` | outside services failing and bad AI output (A-17) | 45 passing |
 | `AI_PROVIDER=mock yarn test:isolation` | one organization can't see another's data (A-13) | 21 passing |
-| `AI_PROVIDER=mock yarn test:ai` | the AI adapter and audit log (A-10) | all passing |
-| `AI_PROVIDER=mock yarn test:apis` | every API test, ours and GOST's (needs localstack) | 260 passing, 1 skipped |
-| `AI_PROVIDER=mock yarn test:lib` | every library test, ours and GOST's (takes about 9 minutes) | 498 passing |
+| `AI_PROVIDER=mock yarn test:ai` | the AI adapter and audit log (A-10) | 36 passing |
+| `AI_PROVIDER=mock yarn test:apis` | every API test, ours and GOST's (needs localstack) | 302 passing, 1 skipped |
+| `AI_PROVIDER=mock yarn test:lib` | every library test, ours and GOST's (takes about 7 minutes) | 605 passing |
+| `npx vitest --run` (from `/app/packages/client`) | the web pages and components | 516 passing, 9 skipped |
+
+All counts are from December 1, 2026, on the latest `develop`.
 
 If the first run after starting Docker times out, run it again. The database is still warming up.
 
@@ -53,7 +57,8 @@ If the first run after starting Docker times out, run it again. The database is 
 | `yarn eval:faithfulness` | dry run: shows what a live run would send | free |
 | `yarn eval:faithfulness --self-check` | checks the A-16 scoring with a fake perfect AI | free |
 | `AI_PROVIDER=coecs yarn eval:faithfulness --live` | real AI summaries scored against the answer key | **paid** (12 calls) |
-| `yarn eval:faithfulness --replay <file>` | rescores saved live replies | free |
+| `AI_PROVIDER=coecs node src/scripts/generateFaithfulnessChecklist.js` | real AI checklist items for the A-16 test notices | **paid** (12 calls) |
+| `yarn eval:faithfulness --replay <file> --checklist <file>` | rescores the saved live replies and checklist | free |
 | `yarn verify:prototype --demo-date <date> --db` | checks the demo data and results before the demo (A-15) | free |
 
 ## Final audit

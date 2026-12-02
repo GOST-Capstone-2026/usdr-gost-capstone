@@ -1,6 +1,6 @@
 # A-19: Final archive audit (data, tests, secrets)
 
-Allison Cerna, November 4, 2026 (practice run; the final run is Dec 15)
+Allison Cerna, December 1, 2026 (final run)
 
 ## What this is
 
@@ -35,16 +35,21 @@ It only reads. It **never prints a secret**, only where one was found. It takes 
 - Every test and evaluation command in our docs exists, and the files it runs are there.
 - No leftover `.only` in a test file (that would quietly skip every other test).
 
-## Practice run (Nov 4)
+## Final run (Dec 1)
 
-Every secrets check passes. My CoECS key has never been in git.
+Ran on the latest `develop`. **No failures.**
 
-Two things are expected to change before the final run:
-- `evaluation/faithfulness-fixtures.json` shows as "not committed" until this work is committed.
-- No live A-16 report yet.
+- **Secrets:** all pass. My CoECS key has never been in git, on any branch. I also checked that the saved live AI replies don't contain the key.
+- **Data:** all pass. No personal info, the demo grants come from Grants.gov, and every data file is committed.
+- **Tests:** all pass. Every command in our docs exists and no test is skipped by a leftover `.only`.
+- **A-16 live report:** the first audit run warned that it was missing. I then did the live run (see the A-16 doc), so that warning clears once the report is committed.
 
-## For the final run (Dec 15)
+I also ran every test suite in the A-18 README on the same code. All passed, with 0 failing.
 
-1. Pull the final `main` and run the audit. It should show no FAIL.
-2. Run the test suites from the A-18 README.
-3. Make sure everyone's CoECS and Gemini keys are only in their own `.env`. Once the class is over, rotate or delete the keys.
+**Fixed during the audit:** the secrets check only looked at names ending in KEY, SECRET, TOKEN or PASSWORD, so it skipped names like `NODEMAILER_EMAIL_PW` and `AWS_ACCESS_KEY_ID`. It now checks those too, and they still pass.
+
+## Before the class ends
+
+1. If anything is merged after Dec 1, pull it and run the audit again (about 2 minutes). It should still show no FAIL.
+2. Make sure everyone's CoECS and Gemini keys are only in their own `.env`, including the one on the OwlCloud server.
+3. Once the class is over, rotate or delete the keys.
