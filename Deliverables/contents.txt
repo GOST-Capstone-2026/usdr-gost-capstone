@@ -1,5 +1,9 @@
 CONTENTS - Grant Compliance Assistant (Group 32)
 
+Allison's part is filled in below. Connor: add the other sections as you put
+everyone's files in.
+
+
 src/
   allison-data-ai-evaluation/
       Allison's code and tests: Grants.gov data loading, the AI adapter and
