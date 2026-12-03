@@ -1,9 +1,5 @@
 CONTENTS - Grant Compliance Assistant (Group 32)
 
-Allison's part is filled in below. Connor: add the other sections as you put
-everyone's files in.
-
-
 src/
   allison-data-ai-evaluation/
       Allison's code and tests: Grants.gov data loading, the AI adapter and
@@ -25,7 +21,27 @@ doc/
       secrets-and-configuration.md              every setting and secret the app uses
 
 photos and videos/
-      (to be added)
+      Screenshots of the working app on the team server
+      (gost.student.hpc.fau.edu). One folder per part, in workflow order:
+
+  connor-profile-and-matching/
+      01-organization-profile.png              the saved organization profile
+      02-grant-matches-full.png                full match results, ranked and blocked
+      03-top-matches-with-explanations.png     top matches with review warnings
+
+  anthony-notice-analysis/
+      01-document-brief-and-checklist-full.png full page: notice, brief, checklist
+      02-document-and-brief.png                the uploaded notice and its AI brief
+      03-checklist-items-with-citations.png    checklist items with page citations
+
+  manuel-deadline-tracker/
+      01-portfolio-list.png                    deadline counts and the list by status
+      01b-portfolio-list-full.png              the whole deadlines page
+      02-review-needed.png                     unverified AI dates waiting for a person
+      03-month-calendar.png                    the month calendar with unverified dates
+      04-deadline-details-source-and-verifier.png  source quote, verifier, actions
+      05-open-document-jump-to-requirement.png the requirement highlighted in the notice
+      06-phone-layout-390px.png                the deadlines page on a phone
 
 data/
       Every data set the project uses, plus our evaluation results.
