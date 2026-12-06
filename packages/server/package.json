@@ -25,7 +25,7 @@
     "env": "export $(cat .env)",
     "generate-rules": "node src/scripts/generateRules.mjs",
     "import-arpa-dump": "node src/scripts/import_arpa_reporter_dump.js",
-    "lint": "eslint '**/*.js'",
+    "lint": "eslint \"**/*.js\"",
     "migrate:make": "knex migrate:make",
     "migrate:up": "knex migrate:up",
     "parse-output-templates": "node src/scripts/parseOutputTemplates.mjs",

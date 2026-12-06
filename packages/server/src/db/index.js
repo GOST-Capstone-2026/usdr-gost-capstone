@@ -23,6 +23,7 @@ const knex = require('./connection');
 const { TABLES } = require('./constants');
 const emailConstants = require('../lib/email/constants');
 const { fundingActivityCategoriesByCode } = require('../lib/fieldConfigs/fundingActivityCategories');
+const { describesSameObligation } = require('../lib/checklistItemSchema');
 const helpers = require('./helpers');
 
 async function getUsers(tenantId) {
@@ -1136,6 +1137,15 @@ async function saveDocumentAnalysisResults({
     });
 }
 
+// Records whether the most recent analysis run got a usable response for every chunk (AN-17
+// follow-up), so a later retry knows whether there's anything left to fill in, and the document
+// contract can tell a client its result may be partial.
+async function setDocumentAnalysisIncomplete({ documentId, incomplete }) {
+    return knex(TABLES.grant_documents)
+        .where({ id: documentId })
+        .update({ analysis_incomplete: incomplete });
+}
+
 async function createAnalysisRun({ documentId }) {
     const [row] = await knex(TABLES.analysis_runs)
         .insert({ document_id: documentId, status: 'queued' })
@@ -1250,6 +1260,68 @@ async function createInitialChecklistItems({ documentId, items }) {
             return [];
         }
         return createChecklistItems({ documentId, items }, trx);
+    });
+}
+
+// A candidate matches an existing item (AN-17 follow-up) only when its description, due date,
+// AND original source citation all agree with it exactly, aside from case and whitespace on the
+// text (AN-17 follow-up, Connor's sixth report on pull request #57: a single sentence can state
+// two separate deadlines, so two genuinely different obligations can end up citing the exact
+// same excerpt; matching on the citation alone, as the previous round did, let the second one be
+// wrongly skipped as a duplicate of the first). Requiring the due date to agree too catches
+// exactly that case, since two obligations that share a citation this way still almost always
+// have different deadlines. existing.due_date (not existing.dueDate) because this side always
+// comes straight from storage's own column names, never through createChecklistItem's camelCase
+// shape the way candidate does.
+function isLikelyDuplicateChecklistItem(existing, candidate) {
+    if (!describesSameObligation(existing.description, candidate.description)) {
+        return false;
+    }
+    if ((existing.due_date || null) !== (candidate.dueDate || null)) {
+        return false;
+    }
+    return (existing.sources || []).some((existingSource) => (candidate.sources || []).some(
+        (candidateSource) => describesSameObligation(existingSource.excerpt, candidateSource.excerpt),
+    ));
+}
+
+// A retry after a partially-failed analysis run (AN-17 follow-up): adds only the obligations a
+// new generation pass found that an earlier, incomplete run missed. A candidate is treated as a
+// duplicate of one already on file, and left out, when they share a category, share at least one
+// cited page, AND isLikelyDuplicateChecklistItem says they're most likely the same obligation.
+// Category and page alone are too coarse: a single page can genuinely state two different
+// obligations in the same category (e.g. two different submission requirements), and matching on
+// category and page alone would drop the second one as a false duplicate of the first. This never
+// updates or removes an existing row, so an item a person has already edited, verified, or
+// rejected is never touched.
+async function addMissingChecklistItems({ documentId, items }) {
+    if (items.length === 0) {
+        return [];
+    }
+    return knex.transaction(async (trx) => {
+        const document = await trx(TABLES.grant_documents)
+            .where({ id: documentId })
+            .forUpdate()
+            .first('id');
+        if (!document) {
+            return [];
+        }
+        const existingItems = await trx(TABLES.checklist_items)
+            .where({ document_id: documentId });
+        const existingByKey = new Map();
+        existingItems.forEach((item) => {
+            (item.sources || []).forEach((source) => {
+                const key = `${item.category}:${source.pageNumber}`;
+                if (!existingByKey.has(key)) existingByKey.set(key, []);
+                existingByKey.get(key).push(item);
+            });
+        });
+        const newItems = items.filter((item) => !item.sources.some((source) => {
+            const key = `${item.category}:${source.pageNumber}`;
+            const candidates = existingByKey.get(key) || [];
+            return candidates.some((existing) => isLikelyDuplicateChecklistItem(existing, item));
+        }));
+        return createChecklistItems({ documentId, items: newItems }, trx);
     });
 }
 
@@ -2034,6 +2106,7 @@ module.exports = {
     createGrantDocument,
     getGrantDocument,
     saveDocumentAnalysisResults,
+    setDocumentAnalysisIncomplete,
     createAnalysisRun,
     getAnalysisRun,
     startAnalysisRun,
@@ -2043,6 +2116,7 @@ module.exports = {
     getLatestGrantBrief,
     createChecklistItems,
     createInitialChecklistItems,
+    addMissingChecklistItems,
     getChecklistItemsForDocument,
     getChecklistItem,
     getDeadlineChecklistItem,
