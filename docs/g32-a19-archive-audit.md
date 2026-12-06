@@ -1,6 +1,6 @@
 # A-19: Final archive audit (data, tests, secrets)
 
-Allison Cerna, December 1, 2026 (final run)
+Allison Cerna, last updated December 6, 2026 (final run)
 
 ## What this is
 
@@ -35,14 +35,14 @@ It only reads. It **never prints a secret**, only where one was found. It takes 
 - Every test and evaluation command in our docs exists, and the files it runs are there.
 - No leftover `.only` in a test file (that would quietly skip every other test).
 
-## Final run (Dec 1)
+## Final run (Dec 6)
 
-Ran on the latest `develop`. **No failures.**
+Ran on the latest `develop` (including Anthony's AN-17 follow-up and AN-19). **No failures, no warnings.**
 
 - **Secrets:** all pass. My CoECS key has never been in git, on any branch. I also checked that the saved live AI replies don't contain the key.
 - **Data:** all pass. No personal info, the demo grants come from Grants.gov, and every data file is committed.
 - **Tests:** all pass. Every command in our docs exists and no test is skipped by a leftover `.only`.
-- **A-16 live report:** the first audit run warned that it was missing. I then did the live run (see the A-16 doc), so that warning clears once the report is committed.
+- **A-16 live report:** committed, so the warning from the first Dec 1 run is gone.
 
 I also ran every test suite in the A-18 README on the same code. All passed, with 0 failing.
 
@@ -50,6 +50,6 @@ I also ran every test suite in the A-18 README on the same code. All passed, wit
 
 ## Before the class ends
 
-1. If anything is merged after Dec 1, pull it and run the audit again (about 2 minutes). It should still show no FAIL.
+1. If anything is merged after Dec 6, pull it and run the audit again (about 2 minutes). It should still show no FAIL.
 2. Make sure everyone's CoECS and Gemini keys are only in their own `.env`, including the one on the OwlCloud server.
 3. Once the class is over, rotate or delete the keys.

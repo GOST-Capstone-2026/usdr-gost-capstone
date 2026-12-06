@@ -1,6 +1,6 @@
 # A-18: Data and test README
 
-Allison Cerna, updated December 1, 2026
+Allison Cerna, last updated December 6, 2026
 
 What data our project adds, where it came from, and how to run every test and evaluation.
 
@@ -38,14 +38,14 @@ None of it has personal information. The listings are public, and the sample org
 | Command | What it tests | Expected |
 | --- | --- | --- |
 | `AI_PROVIDER=mock yarn test:eval` | evaluation metrics, A-11 cases, explanation checks (A-14), faithfulness checks (A-16) | 62 passing |
-| `AI_PROVIDER=mock yarn test:failures` | outside services failing and bad AI output (A-17) | 45 passing |
+| `AI_PROVIDER=mock yarn test:failures` | outside services failing and bad AI output (A-17) | 48 passing |
 | `AI_PROVIDER=mock yarn test:isolation` | one organization can't see another's data (A-13) | 21 passing |
 | `AI_PROVIDER=mock yarn test:ai` | the AI adapter and audit log (A-10) | 36 passing |
-| `AI_PROVIDER=mock yarn test:apis` | every API test, ours and GOST's (needs localstack) | 302 passing, 1 skipped |
-| `AI_PROVIDER=mock yarn test:lib` | every library test, ours and GOST's (takes about 7 minutes) | 605 passing |
-| `npx vitest --run` (from `/app/packages/client`) | the web pages and components | 516 passing, 9 skipped |
+| `AI_PROVIDER=mock yarn test:apis` | every API test, ours and GOST's (needs localstack) | 316 passing, 1 skipped |
+| `AI_PROVIDER=mock yarn test:lib` | every library test, ours and GOST's (takes about 7 minutes) | 622 passing |
+| `npx vitest --run` (from `/app/packages/client`) | the web pages and components | 521 passing, 9 skipped |
 
-All counts are from December 1, 2026, on the latest `develop`.
+All counts are from December 6, 2026, on the latest `develop`.
 
 If the first run after starting Docker times out, run it again. The database is still warming up.
 

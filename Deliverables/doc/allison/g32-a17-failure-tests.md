@@ -14,7 +14,7 @@ Every outside service is faked in the test, so it's free, fast, and gives the sa
 docker exec gost-app sh -lc 'cd /app/packages/server && AI_PROVIDER=mock yarn test:failures'
 ```
 
-Result: **45 passing** (was 35 before the checklist and cloud storage changes were merged).
+Result: **48 passing** (was 35 before the checklist and cloud storage changes were merged, then 45, and Anthony added 3 more in his AN-17 follow-up).
 
 ## What was tested
 
