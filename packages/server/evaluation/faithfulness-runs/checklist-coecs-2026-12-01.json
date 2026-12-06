@@ -1,0 +1,1380 @@
+{
+  "generatedAt": "2026-12-01T20:40:29.739Z",
+  "provider": "coecs",
+  "documents": [
+    {
+      "id": "listing-364009",
+      "items": [
+        {
+          "documentId": "listing-364009",
+          "grantId": "364009",
+          "category": "deadline",
+          "description": "Submit the application by November 16, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Nov 16, 2026"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-11-16",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364009",
+          "grantId": "364009",
+          "category": "costShare",
+          "description": "A cost share or matching contribution is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364009",
+          "grantId": "364009",
+          "category": "eligibility",
+          "description": "The applicant must be a state government, city or township government, county government, special district government, federally recognized Native American tribal government, or another eligible applicant identified in the notice's Additional Information on Eligibility.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Native American tribal governments (Federally recognized)"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364009",
+          "grantId": "364009",
+          "category": "eligibility",
+          "description": "The project must seek to improve traveling-public safety by reducing wildlife-vehicle collisions and, in doing so, improve habitat connectivity for terrestrial and aquatic species.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 2,
+              "excerpt": "The purpose of the WCPP is to provide funding to eligible entities for projects seeking to improve safety of the traveling public by reducing the number of wildlife-vehicle collisions (WVC) and, in doing so, improve habitat connectivity for terrestrial and aquatic species."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364009",
+          "grantId": "364009",
+          "category": "other",
+          "description": "Funding will be provided through cost-reimbursable grants.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364009",
+              "pageNumber": 2,
+              "excerpt": "This NOFO will award approximately $80 million in Fiscal Year (FY) 2026 funding via cost reimbursable grants."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-364037",
+      "items": [
+        {
+          "documentId": "listing-364037",
+          "grantId": "364037",
+          "category": "deadline",
+          "description": "Submit the application by November 20, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Nov 20, 2026"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-11-20",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364037",
+          "grantId": "364037",
+          "category": "costShare",
+          "description": "No cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364037",
+          "grantId": "364037",
+          "category": "eligibility",
+          "description": "The applicant must be an eligible special district government, federally recognized Native American tribal government, city or township government, county government, state government, or another eligible applicant identified in the notice's additional eligibility information.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364037",
+          "grantId": "364037",
+          "category": "applicationMaterial",
+          "description": "Propose a project addressing one or more urgent local justice system challenges.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 2,
+              "excerpt": "Applicants should propose projects that address one or more urgent local justice system challenge."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364037",
+          "grantId": "364037",
+          "category": "applicationMaterial",
+          "description": "Use existing data and information to identify the specific challenges the project will address and explain how resources will be refocused on the strategies and populations most likely to reduce crime.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364037",
+              "pageNumber": 2,
+              "excerpt": "Applicants should use existing data and information to identify the specific challenges they will focus on and how they will refocus resources on the strategies and populations most likely to reduce crime."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-364035",
+      "items": [
+        {
+          "documentId": "listing-364035",
+          "grantId": "364035",
+          "category": "deadline",
+          "description": "Submit the application by the application closing date.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364035",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Nov 16, 2026"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-11-16",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364035",
+          "grantId": "364035",
+          "category": "costShare",
+          "description": "No cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364035",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364035",
+          "grantId": "364035",
+          "category": "eligibility",
+          "description": "The applicant must be a county government, city or township government, federally recognized Native American tribal government, special district government, or state government.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364035",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: County governments; City or township governments; Native American tribal governments (Federally recognized); Special district governments; State governments"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-363696",
+      "items": [
+        {
+          "documentId": "listing-363696",
+          "grantId": "363696",
+          "category": "deadline",
+          "description": "Submit the application by the application closing date of January 13, 2027.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363696",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Jan 13, 2027"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2027-01-13",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363696",
+          "grantId": "363696",
+          "category": "costShare",
+          "description": "Provide cost sharing or matching.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363696",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363696",
+          "grantId": "363696",
+          "category": "eligibility",
+          "description": "The applicant must be an eligible entity: a special district government; a qualifying nonprofit with or without 501(c)(3) status; a state, county, city, or township government; a public, state-controlled, or private institution of higher education; a federally recognized Native American tribal government; a Native American tribal organization other than a federally recognized tribal government; or another applicant identified in the notice's additional eligibility information.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363696",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Special district governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); State governments; County governments; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; City or township governments; Public and State controlled institutions of higher education; Native American tribal governments (Federally recognized); Native American tribal organizations (other than Federally recognized tribal governments); Private institutions of higher education"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363696",
+          "grantId": "363696",
+          "category": "other",
+          "description": "Engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363696",
+              "pageNumber": 2,
+              "excerpt": "AmeriCorps grants are awarded to eligible organizations that engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-361418",
+      "items": [
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "Applicants must be a county government, city or township government, federally recognized Native American tribal government, or nonprofit organization with 501(c)(3) status that is not an institution of higher education.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: County governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal governments (Federally recognized); City or township governments"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "deadline",
+          "description": "Applications must be submitted by December 8, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Dec 8, 2026"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-12-08",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "costShare",
+          "description": "Cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "Applicants must be qualified to acquire and manage land.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "Federally recognized Indian Tribes, local government entities, and nonprofit organizations that are qualified to acquire and manage land may apply"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "applicationMaterial",
+          "description": "An applicant may request no more than $1,000,000.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "may apply for up to $1,000,000"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "Funding must be for the fee simple acquisition of private forest land.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "for the fee simple acquisition of private forest land"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "The private forest land must be located in portions of the Lake Superior Basin of Michigan or Wisconsin.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "private forest land in portions of the Lake Superior Basin of Michigan and Wisconsin"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "The proposed property must be forested and at least five acres in size.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "Projects submitted for funding consideration must be forested properties at least five acres in size"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "The proposed property must be threatened by conversion to non-forest uses.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "that are threatened by conversion to non-forest uses"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-361418",
+          "grantId": "361418",
+          "category": "eligibility",
+          "description": "The proposed property must provide community benefits, including economic, environmental, educational, and recreational benefits.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-361418",
+              "pageNumber": 2,
+              "excerpt": "and that provide community benefits including economic, environmental, educational, and recreational benefits"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-362034",
+      "items": [
+        {
+          "documentId": "listing-362034",
+          "grantId": "362034",
+          "category": "deadline",
+          "description": "Applications must be submitted by May 1, 2028.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: May 1, 2028"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2028-05-01",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-362034",
+          "grantId": "362034",
+          "category": "costShare",
+          "description": "No cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-362034",
+          "grantId": "362034",
+          "category": "eligibility",
+          "description": "Applicants must be one of the listed eligible applicant types: qualifying nonprofit organizations, special district governments, private or public institutions of higher education, small businesses, state governments, federally recognized Native American tribal governments, county governments, for-profit organizations other than small businesses, city or township governments, Native American tribal organizations other than federally recognized tribal governments, individuals, or eligible applicants in the listed 'Others' category.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Private institutions of higher education; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Public and State controlled institutions of higher education; Small businesses; State governments; Native American tribal governments (Federally recognized); County governments; For profit organizations other than small businesses; City or township governments; Native American tribal organizations (other than Federally recognized tribal governments); Individuals"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-362034",
+          "grantId": "362034",
+          "category": "other",
+          "description": "Proposed projects must support one or more of the specified program areas concerning Alaska's marine workforce, seafood safety and management, fishing technology, consumer outreach and education, regionally specific fishery management, or seafood supply-chain partnerships.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 2,
+              "excerpt": "This announcement supports Executive Order 14276, Restoring America’s Seafood Competitiveness, by soliciting projects that support: workforce development for marine-related professions in marine science, aquaculture/mariculture, and maritime operations; enhancing seafood safety and management through training in seafood best practices, marketing, and fishery management; technological innovation in fishing practices; outreach and education for consumers on quality and sustainability of wild caught fish or products farmed through aquaculture/mariculture; enhanced regionally-specific management of fishery resources based on local knowledge; and strengthening the seafood supply chain through partnerships with industry, researchers, and community organizations to build relationships that increase the sustainability and competitiveness of the marine community in Alaska."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-362034",
+          "grantId": "362034",
+          "category": "other",
+          "description": "Proposed projects must be conducted in Alaska.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-362034",
+              "pageNumber": 2,
+              "excerpt": "Proposed projects must be conducted in Alaska."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-363856",
+      "items": [
+        {
+          "documentId": "listing-363856",
+          "grantId": "363856",
+          "category": "eligibility",
+          "description": "Applicant must be a state government.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363856",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: State governments"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363856",
+          "grantId": "363856",
+          "category": "costShare",
+          "description": "Cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363856",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363856",
+          "grantId": "363856",
+          "category": "deadline",
+          "description": "Applications must be submitted by November 20, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363856",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Nov 20, 2026"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-11-20",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-363151",
+      "items": [
+        {
+          "documentId": "listing-363151",
+          "grantId": "363151",
+          "category": "eligibility",
+          "description": "Applicants must be an eligible entity: a state government, a federally recognized Native American tribal government, or another applicant eligible under the notice’s additional eligibility information.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363151",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Native American tribal governments (Federally recognized); Others (see text field entitled \"Additional Information on Eligibility\" for clarification); State governments"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363151",
+          "grantId": "363151",
+          "category": "costShare",
+          "description": "Cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363151",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363151",
+          "grantId": "363151",
+          "category": "deadline",
+          "description": "Applications must be submitted by the application closing date.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363151",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Jan 31, 2028"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2028-01-31",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363151",
+          "grantId": "363151",
+          "category": "eligibility",
+          "description": "Funded flood mitigation must address buildings and structures insured under the National Flood Insurance Program and located within NFIP-participating communities.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363151",
+              "pageNumber": 2,
+              "excerpt": "to reduce or eliminate the risk of repetitive flood damage to buildings and structures insured under the National Flood Insurance Program (NFIP), and within NFIP-participating communities"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-355417",
+      "items": [
+        {
+          "documentId": "listing-355417",
+          "grantId": "355417",
+          "category": "eligibility",
+          "description": "Applicant must be one of the listed eligible entity types, subject to any clarification in the notice's Additional Information on Eligibility field.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Public and State controlled institutions of higher education; Others (see text field entitled \"Additional Information on Eligibility\" for clarification); Special district governments; Independent school districts; Unrestricted (i.e., open to any type of entity above), subject to any clarification in text field entitled \"Additional Information on Eligibility\"; For profit organizations other than small businesses; Native American tribal governments (Federally recognized); Native American tribal organizations (other than Federally recognized tribal governments); State governments; City or township governments; Public housing authorities/Indian housing authorities; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; County governments; Small businesses; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Private institutions of higher education"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-355417",
+          "grantId": "355417",
+          "category": "costShare",
+          "description": "No cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: No"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-355417",
+          "grantId": "355417",
+          "category": "deadline",
+          "description": "Applications must be submitted by the application closing date.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Oct 26, 2028"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2028-10-26",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-355417",
+          "grantId": "355417",
+          "category": "applicationMaterial",
+          "description": "The application must be for an Education and Research Center focused on occupational safety and health training.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-355417",
+              "pageNumber": 2,
+              "excerpt": "invites grant applications for Education and Research Centers (ERCs) that are focused on occupational safety and health training"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-363815",
+      "items": [
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "eligibility",
+          "description": "Applicants must be within one of the listed eligible applicant categories.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Native American tribal governments (Federally recognized); Native American tribal organizations (other than Federally recognized tribal governments); For profit organizations other than small businesses; State governments; Individuals; County governments; Public and State controlled institutions of higher education; Private institutions of higher education; Independent school districts; City or township governments; Small businesses; Public housing authorities/Indian housing authorities; Special district governments; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \"Additional Information on Eligibility\" for clarification)"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "costShare",
+          "description": "Cost sharing or matching is required.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "eligibility",
+          "description": "The target chemical must have a global annual market or potential market of at least 1 million metric tons.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "Updated Section III.D. Key Requirements and Section III.F. Applications Specifically Not of Interest to specify that target chemicals should have global annual markets or potential markets of at least 1 million metric tons."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "applicationMaterial",
+          "description": "Letter(s) of Commitment must be submitted with the Stage 1 application.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "Added a clause in Section III.D indicating that LOCs are to be submitted with Stage 1 applications."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "other",
+          "description": "Topic Area 2 applicants should aim to advance their technology to design, construct, and operate pre-pilot-scale facilities.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "Projects applying to Topic Area 2 should aim to advance their technology to design, construct, and operate pre-pilot scale facilities."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "submission",
+          "description": "Questions regarding the NOFO must be submitted to ASPECT@doe.gov.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "Questions regarding the NOFO must be submitted to ASPECT@doe.gov."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "applicationMaterial",
+          "description": "Applicants must submit a Concept Paper.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "The required Concept Paper due date for this NOFO is 10/09/2026 at 5PM ET."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-10-09",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "deadline",
+          "description": "The required Concept Paper must be submitted by 5:00 PM ET on October 9, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "The required Concept Paper due date for this NOFO is 10/09/2026 at 5PM ET."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-10-09",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "deadline",
+          "description": "The Full Application must be submitted by 5:00 PM ET on December 1, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "The Full Application due date for this NOFO is 12/01/2026 at 5PM ET."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-12-01",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "submission",
+          "description": "An applicant experiencing technical difficulties before the NOFO deadline should contact the eXCHANGE helpdesk at exchangehelp@hq.doe.gov for assistance.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "In the event that an Applicant experiences technical difficulties with a submission, the Applicant should contact the eXCHANGE helpdesk for assistance (exchangehelp@hq.doe.gov)."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-363815",
+          "grantId": "363815",
+          "category": "submission",
+          "description": "To qualify for acceptance of a late application caused by technical difficulties, the applicant must have encountered technical difficulties beyond its control, contacted the eXCHANGE helpdesk for assistance, and submitted the application through eXCHANGE within 24 hours after the posted NOFO deadline.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-363815",
+              "pageNumber": 2,
+              "excerpt": "DOE will only accept late applications when the Applicant has a) encountered technical difficulties beyond their control; b) has contacted the eXCHANGE helpdesk for assistance; and c) has submitted the application through eXCHANGE within 24 hours of the NOFO's posted deadline."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "listing-364026",
+      "items": [
+        {
+          "documentId": "listing-364026",
+          "grantId": "364026",
+          "category": "deadline",
+          "description": "Submit the application by December 7, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 1,
+              "excerpt": "Close Date for Applications: Dec 7, 2026"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-12-07",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364026",
+          "grantId": "364026",
+          "category": "costShare",
+          "description": "Provide cost sharing or matching.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 1,
+              "excerpt": "Cost Sharing or Matching Requirement: Yes"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364026",
+          "grantId": "364026",
+          "category": "eligibility",
+          "description": "The applicant must be an eligible special district government; county government; federally recognized Native American tribal government; public or state-controlled institution of higher education; nonprofit without 501(c)(3) status other than an institution of higher education; Native American tribal organization other than a federally recognized tribal government; city or township government; private institution of higher education; nonprofit with 501(c)(3) status other than an institution of higher education; for-profit organization other than a small business; small business; or state government.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 1,
+              "excerpt": "Eligible Applicants: Special district governments; County governments; Native American tribal governments (Federally recognized); Public and State controlled institutions of higher education; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal organizations (other than Federally recognized tribal governments); City or township governments; Private institutions of higher education; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; For profit organizations other than small businesses; Small businesses; State governments"
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        },
+        {
+          "documentId": "listing-364026",
+          "grantId": "364026",
+          "category": "other",
+          "description": "Conduct research, development, and fabrication of silicon carbide cladding specimens for research reactor insertion, irradiation, and post-irradiation examinations by 2030.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "listing-364026",
+              "pageNumber": 2,
+              "excerpt": "Research, development, and fabrication of Silicon Carbide cladding specimens for research reactor insertion, irradiation, and post-irradiation examinations by 2030."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": null,
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    },
+    {
+      "id": "hud-pro-housing-sample",
+      "items": [
+        {
+          "documentId": "hud-pro-housing-sample",
+          "grantId": null,
+          "category": "deadline",
+          "description": "Submit the application by 11:59:59 PM Eastern Time on August 3, 2026.",
+          "found": true,
+          "sources": [
+            {
+              "documentId": "hud-pro-housing-sample",
+              "pageNumber": 1,
+              "excerpt": "Applications are due by 11:59:59 PM Eastern Time on 08/03/2026."
+            }
+          ],
+          "possiblyAffectedByQualityIssue": false,
+          "dueDate": "2026-08-03",
+          "completionStatus": "notStarted",
+          "userNotes": null,
+          "isUserEdited": false,
+          "verificationStatus": "unverified",
+          "verifiedBy": null,
+          "verifiedAt": null
+        }
+      ]
+    }
+  ],
+  "replies": {
+    "listing-364009#0": "[\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Submit the application by November 16, 2026.\",\n    \"dueDate\": \"2026-11-16\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Nov 16, 2026\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"A cost share or matching contribution is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The applicant must be a state government, city or township government, county government, special district government, federally recognized Native American tribal government, or another eligible applicant identified in the notice's Additional Information on Eligibility.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: State governments; City or township governments; County governments; Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification); Special district governments; Native American tribal governments (Federally recognized)\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The project must seek to improve traveling-public safety by reducing wildlife-vehicle collisions and, in doing so, improve habitat connectivity for terrestrial and aquatic species.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"The purpose of the WCPP is to provide funding to eligible entities for projects seeking to improve safety of the traveling public by reducing the number of wildlife-vehicle collisions (WVC) and, in doing so, improve habitat connectivity for terrestrial and aquatic species.\"\n  },\n  {\n    \"category\": \"other\",\n    \"description\": \"Funding will be provided through cost-reimbursable grants.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"This NOFO will award approximately $80 million in Fiscal Year (FY) 2026 funding via cost reimbursable grants.\"\n  }\n]",
+    "listing-364037#0": "[\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Submit the application by November 20, 2026.\",\n    \"dueDate\": \"2026-11-20\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Nov 20, 2026\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"No cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: No\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The applicant must be an eligible special district government, federally recognized Native American tribal government, city or township government, county government, state government, or another eligible applicant identified in the notice's additional eligibility information.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Special district governments; Native American tribal governments (Federally recognized); City or township governments; County governments; State governments; Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification)\"\n  },\n  {\n    \"category\": \"applicationMaterial\",\n    \"description\": \"Propose a project addressing one or more urgent local justice system challenges.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Applicants should propose projects that address one or more urgent local justice system challenge.\"\n  },\n  {\n    \"category\": \"applicationMaterial\",\n    \"description\": \"Use existing data and information to identify the specific challenges the project will address and explain how resources will be refocused on the strategies and populations most likely to reduce crime.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Applicants should use existing data and information to identify the specific challenges they will focus on and how they will refocus resources on the strategies and populations most likely to reduce crime.\"\n  }\n]",
+    "listing-364035#0": "[\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Submit the application by the application closing date.\",\n    \"dueDate\": \"2026-11-16\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Nov 16, 2026\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"No cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: No\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The applicant must be a county government, city or township government, federally recognized Native American tribal government, special district government, or state government.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: County governments; City or township governments; Native American tribal governments (Federally recognized); Special district governments; State governments\"\n  }\n]",
+    "listing-363696#0": "[\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Submit the application by the application closing date of January 13, 2027.\",\n    \"dueDate\": \"2027-01-13\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Jan 13, 2027\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"Provide cost sharing or matching.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The applicant must be an eligible entity: a special district government; a qualifying nonprofit with or without 501(c)(3) status; a state, county, city, or township government; a public, state-controlled, or private institution of higher education; a federally recognized Native American tribal government; a Native American tribal organization other than a federally recognized tribal government; or another applicant identified in the notice's additional eligibility information.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Special district governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification); State governments; County governments; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; City or township governments; Public and State controlled institutions of higher education; Native American tribal governments (Federally recognized); Native American tribal organizations (other than Federally recognized tribal governments); Private institutions of higher education\"\n  },\n  {\n    \"category\": \"other\",\n    \"description\": \"Engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"AmeriCorps grants are awarded to eligible organizations that engage AmeriCorps members in evidence-based or evidence-informed interventions to strengthen communities.\"\n  }\n]",
+    "listing-361418#0": "[\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicants must be a county government, city or township government, federally recognized Native American tribal government, or nonprofit organization with 501(c)(3) status that is not an institution of higher education.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: County governments; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal governments (Federally recognized); City or township governments\"\n  },\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Applications must be submitted by December 8, 2026.\",\n    \"dueDate\": \"2026-12-08\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Dec 8, 2026\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"Cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicants must be qualified to acquire and manage land.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Federally recognized Indian Tribes, local government entities, and nonprofit organizations that are qualified to acquire and manage land may apply\"\n  },\n  {\n    \"category\": \"applicationMaterial\",\n    \"description\": \"An applicant may request no more than $1,000,000.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"may apply for up to $1,000,000\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Funding must be for the fee simple acquisition of private forest land.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"for the fee simple acquisition of private forest land\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The private forest land must be located in portions of the Lake Superior Basin of Michigan or Wisconsin.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"private forest land in portions of the Lake Superior Basin of Michigan and Wisconsin\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The proposed property must be forested and at least five acres in size.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Projects submitted for funding consideration must be forested properties at least five acres in size\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The proposed property must be threatened by conversion to non-forest uses.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"that are threatened by conversion to non-forest uses\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The proposed property must provide community benefits, including economic, environmental, educational, and recreational benefits.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"and that provide community benefits including economic, environmental, educational, and recreational benefits\"\n  }\n]",
+    "listing-362034#0": "[\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Applications must be submitted by May 1, 2028.\",\n    \"dueDate\": \"2028-05-01\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: May 1, 2028\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"No cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: No\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicants must be one of the listed eligible applicant types: qualifying nonprofit organizations, special district governments, private or public institutions of higher education, small businesses, state governments, federally recognized Native American tribal governments, county governments, for-profit organizations other than small businesses, city or township governments, Native American tribal organizations other than federally recognized tribal governments, individuals, or eligible applicants in the listed 'Others' category.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification); Special district governments; Private institutions of higher education; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Public and State controlled institutions of higher education; Small businesses; State governments; Native American tribal governments (Federally recognized); County governments; For profit organizations other than small businesses; City or township governments; Native American tribal organizations (other than Federally recognized tribal governments); Individuals\"\n  },\n  {\n    \"category\": \"other\",\n    \"description\": \"Proposed projects must support one or more of the specified program areas concerning Alaska's marine workforce, seafood safety and management, fishing technology, consumer outreach and education, regionally specific fishery management, or seafood supply-chain partnerships.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"This announcement supports Executive Order 14276, Restoring America’s Seafood Competitiveness, by soliciting projects that support: workforce development for marine-related professions in marine science, aquaculture/mariculture, and maritime operations; enhancing seafood safety and management through training in seafood best practices, marketing, and fishery management; technological innovation in fishing practices; outreach and education for consumers on quality and sustainability of wild caught fish or products farmed through aquaculture/mariculture; enhanced regionally-specific management of fishery resources based on local knowledge; and strengthening the seafood supply chain through partnerships with industry, researchers, and community organizations to build relationships that increase the sustainability and competitiveness of the marine community in Alaska.\"\n  },\n  {\n    \"category\": \"other\",\n    \"description\": \"Proposed projects must be conducted in Alaska.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Proposed projects must be conducted in Alaska.\"\n  }\n]",
+    "listing-363856#0": "[\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicant must be a state government.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: State governments\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"Cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Applications must be submitted by November 20, 2026.\",\n    \"dueDate\": \"2026-11-20\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Nov 20, 2026\"\n  }\n]",
+    "listing-363151#0": "[\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicants must be an eligible entity: a state government, a federally recognized Native American tribal government, or another applicant eligible under the notice’s additional eligibility information.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Native American tribal governments (Federally recognized); Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification); State governments\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"Cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Applications must be submitted by the application closing date.\",\n    \"dueDate\": \"2028-01-31\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Jan 31, 2028\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Funded flood mitigation must address buildings and structures insured under the National Flood Insurance Program and located within NFIP-participating communities.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"to reduce or eliminate the risk of repetitive flood damage to buildings and structures insured under the National Flood Insurance Program (NFIP), and within NFIP-participating communities\"\n  }\n]",
+    "listing-355417#0": "[\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicant must be one of the listed eligible entity types, subject to any clarification in the notice's Additional Information on Eligibility field.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Public and State controlled institutions of higher education; Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification); Special district governments; Independent school districts; Unrestricted (i.e., open to any type of entity above), subject to any clarification in text field entitled \\\"Additional Information on Eligibility\\\"; For profit organizations other than small businesses; Native American tribal governments (Federally recognized); Native American tribal organizations (other than Federally recognized tribal governments); State governments; City or township governments; Public housing authorities/Indian housing authorities; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; County governments; Small businesses; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Private institutions of higher education\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"No cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: No\"\n  },\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Applications must be submitted by the application closing date.\",\n    \"dueDate\": \"2028-10-26\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Oct 26, 2028\"\n  },\n  {\n    \"category\": \"applicationMaterial\",\n    \"description\": \"The application must be for an Education and Research Center focused on occupational safety and health training.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"invites grant applications for Education and Research Centers (ERCs) that are focused on occupational safety and health training\"\n  }\n]",
+    "listing-363815#0": "[\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"Applicants must be within one of the listed eligible applicant categories.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Native American tribal governments (Federally recognized); Native American tribal organizations (other than Federally recognized tribal governments); For profit organizations other than small businesses; State governments; Individuals; County governments; Public and State controlled institutions of higher education; Private institutions of higher education; Independent school districts; City or township governments; Small businesses; Public housing authorities/Indian housing authorities; Special district governments; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; Others (see text field entitled \\\"Additional Information on Eligibility\\\" for clarification)\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"Cost sharing or matching is required.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The target chemical must have a global annual market or potential market of at least 1 million metric tons.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Updated Section III.D. Key Requirements and Section III.F. Applications Specifically Not of Interest to specify that target chemicals should have global annual markets or potential markets of at least 1 million metric tons.\"\n  },\n  {\n    \"category\": \"applicationMaterial\",\n    \"description\": \"Letter(s) of Commitment must be submitted with the Stage 1 application.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Added a clause in Section III.D indicating that LOCs are to be submitted with Stage 1 applications.\"\n  },\n  {\n    \"category\": \"other\",\n    \"description\": \"Topic Area 2 applicants should aim to advance their technology to design, construct, and operate pre-pilot-scale facilities.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Projects applying to Topic Area 2 should aim to advance their technology to design, construct, and operate pre-pilot scale facilities.\"\n  },\n  {\n    \"category\": \"submission\",\n    \"description\": \"Questions regarding the NOFO must be submitted to ASPECT@doe.gov.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Questions regarding the NOFO must be submitted to ASPECT@doe.gov.\"\n  },\n  {\n    \"category\": \"applicationMaterial\",\n    \"description\": \"Applicants must submit a Concept Paper.\",\n    \"dueDate\": \"2026-10-09\",\n    \"pageNumber\": 2,\n    \"excerpt\": \"The required Concept Paper due date for this NOFO is 10/09/2026 at 5PM ET.\"\n  },\n  {\n    \"category\": \"deadline\",\n    \"description\": \"The required Concept Paper must be submitted by 5:00 PM ET on October 9, 2026.\",\n    \"dueDate\": \"2026-10-09\",\n    \"pageNumber\": 2,\n    \"excerpt\": \"The required Concept Paper due date for this NOFO is 10/09/2026 at 5PM ET.\"\n  },\n  {\n    \"category\": \"deadline\",\n    \"description\": \"The Full Application must be submitted by 5:00 PM ET on December 1, 2026.\",\n    \"dueDate\": \"2026-12-01\",\n    \"pageNumber\": 2,\n    \"excerpt\": \"The Full Application due date for this NOFO is 12/01/2026 at 5PM ET.\"\n  },\n  {\n    \"category\": \"submission\",\n    \"description\": \"An applicant experiencing technical difficulties before the NOFO deadline should contact the eXCHANGE helpdesk at exchangehelp@hq.doe.gov for assistance.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"In the event that an Applicant experiences technical difficulties with a submission, the Applicant should contact the eXCHANGE helpdesk for assistance (exchangehelp@hq.doe.gov).\"\n  },\n  {\n    \"category\": \"submission\",\n    \"description\": \"To qualify for acceptance of a late application caused by technical difficulties, the applicant must have encountered technical difficulties beyond its control, contacted the eXCHANGE helpdesk for assistance, and submitted the application through eXCHANGE within 24 hours after the posted NOFO deadline.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"DOE will only accept late applications when the Applicant has a) encountered technical difficulties beyond their control; b) has contacted the eXCHANGE helpdesk for assistance; and c) has submitted the application through eXCHANGE within 24 hours of the NOFO's posted deadline.\"\n  }\n]",
+    "listing-364026#0": "[\n  {\n    \"category\": \"deadline\",\n    \"description\": \"Submit the application by December 7, 2026.\",\n    \"dueDate\": \"2026-12-07\",\n    \"pageNumber\": 1,\n    \"excerpt\": \"Close Date for Applications: Dec 7, 2026\"\n  },\n  {\n    \"category\": \"costShare\",\n    \"description\": \"Provide cost sharing or matching.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Cost Sharing or Matching Requirement: Yes\"\n  },\n  {\n    \"category\": \"eligibility\",\n    \"description\": \"The applicant must be an eligible special district government; county government; federally recognized Native American tribal government; public or state-controlled institution of higher education; nonprofit without 501(c)(3) status other than an institution of higher education; Native American tribal organization other than a federally recognized tribal government; city or township government; private institution of higher education; nonprofit with 501(c)(3) status other than an institution of higher education; for-profit organization other than a small business; small business; or state government.\",\n    \"dueDate\": null,\n    \"pageNumber\": 1,\n    \"excerpt\": \"Eligible Applicants: Special district governments; County governments; Native American tribal governments (Federally recognized); Public and State controlled institutions of higher education; Nonprofits that do not have a 501(c)(3) status with the IRS, other than institutions of higher education; Native American tribal organizations (other than Federally recognized tribal governments); City or township governments; Private institutions of higher education; Nonprofits having a 501(c)(3) status with the IRS, other than institutions of higher education; For profit organizations other than small businesses; Small businesses; State governments\"\n  },\n  {\n    \"category\": \"other\",\n    \"description\": \"Conduct research, development, and fabrication of silicon carbide cladding specimens for research reactor insertion, irradiation, and post-irradiation examinations by 2030.\",\n    \"dueDate\": null,\n    \"pageNumber\": 2,\n    \"excerpt\": \"Research, development, and fabrication of Silicon Carbide cladding specimens for research reactor insertion, irradiation, and post-irradiation examinations by 2030.\"\n  }\n]",
+    "hud-pro-housing-sample#0": "[{\"category\":\"deadline\",\"description\":\"Submit the application by 11:59:59 PM Eastern Time on August 3, 2026.\",\"dueDate\":\"2026-08-03\",\"pageNumber\":1,\"excerpt\":\"Applications are due by 11:59:59 PM Eastern Time on 08/03/2026.\"}]"
+  },
+  "proposed": 59,
+  "kept": 59
+}

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-07T15:21:00.873Z",
+  "generatedAt": "2026-12-01T20:39:27.236Z",
   "note": "copy numbers for the poster, demo script and video from here so they always match",
   "sources": {
-    "a14": "a14-integrated-2026-11-07.json",
-    "a16": null
+    "a14": "a14-integrated-2026-12-01.json",
+    "a16": "a16-faithfulness-live-2026-12-01.json"
   },
   "eligibility": {
     "reviewedCases": "77/77",
@@ -28,7 +28,12 @@
     "claims": 351,
     "reproducible": true
   },
-  "faithfulness": "no live run yet",
+  "faithfulness": {
+    "mode": "live",
+    "factsBackedByQuote": "181/185",
+    "recall": 0.981,
+    "inventedFacts": 0
+  },
   "demoDay": {
     "date": "2026-12-04",
     "openGrants": 6,

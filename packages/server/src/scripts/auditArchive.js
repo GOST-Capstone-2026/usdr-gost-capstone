@@ -29,7 +29,8 @@ const KEY_PATTERNS = [
 ];
 
 // looser "name = long value" matches, listed for review
-const ASSIGNMENT = /\b([A-Z0-9_]*(?:API_KEY|SECRET|TOKEN|PASSWORD))\s*[:=]\s*['"]?([^\s'"#]{16,})/;
+// also catching *_ACCESS_KEY* and *_PW names (aws, s3, nodemailer)
+const ASSIGNMENT = /\b([A-Z0-9_]*(?:API_KEY|ACCESS_KEY|SECRET|TOKEN|PASSWORD|_PW)[A-Z0-9_]*)\s*[:=]\s*['"]?([^\s'"#]{16,})/;
 const PLACEHOLDER = /^(?:x+|\*+|changeme|your[-_].*|<.*>|\$\{.*\}|test|example.*|dummy.*|fake.*|placeholder.*|process\.env.*)$/i;
 // files where long fake values are expected (tests, docs, terraform)
 // .env.example has the shared dev defaults on purpose
@@ -80,7 +81,7 @@ function scanContents(files) {
         });
     });
     record('secrets', hits.length ? 'FAIL' : 'PASS', 'no real-looking api keys, tokens or private keys in committed files', hits.join('\n          '));
-    record('secrets', review.length ? 'WARN' : 'PASS', 'no long values assigned to *_KEY/SECRET/TOKEN/PASSWORD outside tests and docs', review.length ? `look at: ${review.slice(0, 15).join(', ')}${review.length > 15 ? ` (+${review.length - 15} more)` : ''}` : '');
+    record('secrets', review.length ? 'WARN' : 'PASS', 'no long values assigned to *_KEY/SECRET/TOKEN/PASSWORD/PW outside tests and docs', review.length ? `look at: ${review.slice(0, 15).join(', ')}${review.length > 15 ? ` (+${review.length - 15} more)` : ''}` : '');
 }
 
 // checking that none of the real values in the local .env were ever committed, on any branch
@@ -91,7 +92,7 @@ function checkLocalSecretsNeverCommitted() {
         return;
     }
     const secrets = fs.readFileSync(envFile, 'utf8').split('\n')
-        .map((l) => /^\s*([A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD))\s*=\s*['"]?([^'"\s#]+)/.exec(l))
+        .map((l) => /^\s*([A-Z0-9_]*(?:KEY|SECRET|TOKEN|PASSWORD|_PW)[A-Z0-9_]*)\s*=\s*['"]?([^'"\s#]+)/.exec(l))
         .filter((m) => m && m[2].length >= 12 && !PLACEHOLDER.test(m[2]))
         .map((m) => ({ name: m[1], value: m[2] }));
     // skipping values copied from .env.example (shared dev defaults)

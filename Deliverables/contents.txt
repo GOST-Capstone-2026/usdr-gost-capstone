@@ -1,0 +1,43 @@
+CONTENTS - Grant Compliance Assistant (Group 32)
+
+Allison's part is filled in below. Connor: add the other sections as you put
+everyone's files in.
+
+
+src/
+  allison-data-ai-evaluation/
+      Allison's code and tests: Grants.gov data loading, the AI adapter and
+      audit log, the evaluation scripts, and the security and failure tests.
+      README.txt inside lists every file and what it does.
+
+doc/
+  allison/
+      Allison's docs, one per task:
+      g32-a11-a12-matching-evaluation.md        answer key + how matching is scored
+      g32-a13-organization-isolation.md         security tests (orgs can't see each other)
+      g32-a14-integrated-evaluation-snapshot.md full evaluation and its 8 gates
+      g32-a15-verify-prototype.md               one-command check of the demo
+      g32-a16-faithfulness-evaluation.md        AI summary/checklist checks + live results
+      g32-a17-failure-tests.md                  what happens when outside services fail
+      g32-a18-data-and-tests-readme.md          all data and every test command
+      g32-a19-archive-audit.md                  final repo audit
+      g32-doc03-grants-gov-source-and-refresh.md where the grant data comes from
+      secrets-and-configuration.md              every setting and secret the app uses
+
+photos and videos/
+      (to be added)
+
+data/
+      Every data set the project uses, plus our evaluation results.
+      README.txt describes each file.
+
+other/
+      (to be added)
+
+build.txt
+      How to build and run the project: hardware, software, packages,
+      step-by-step build in Docker, and how to check each part works.
+
+test.txt
+      How to test the project: every test command with its expected result,
+      the evaluations, and a by-hand check of the app.

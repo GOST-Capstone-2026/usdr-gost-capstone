@@ -1,6 +1,6 @@
 # A-16: Grant summary and checklist faithfulness evaluation
 
-Allison Cerna, updated November 14, 2026
+Allison Cerna, updated December 1, 2026
 
 ## What this is
 
@@ -53,19 +53,40 @@ Unit tests: `AI_PROVIDER=mock yarn test:eval` gives **62 passing** (30 of them a
 | Run | Facts backed by a real quote | Recall | Invented facts |
 | --- | --- | --- | --- |
 | Self-check (fake perfect AI) | 54/54 | 100% | 0 |
-| Live CoECS run (brief) | _to do, by Nov 22_ | | |
-| Live CoECS run (checklist) | _to do, by Nov 22_ | | |
+| **Live CoECS run, brief (Dec 1)** | **181/185 (97.8%)** | **98.1%** | **0** |
+| **Live CoECS run, checklist (Dec 1)** | **59/59 items, no problems** | | **0** |
 
-Targets for the live run: at least 90% of facts backed by a real quote, no invented facts, every reply readable, no AI errors.
+**The live run meets every target:** at least 90% of facts backed by a real quote, no invented facts, every reply readable, no AI errors. It used 24 CoECS calls in total (12 brief, 12 checklist).
+
+What the live run flagged:
+
+- **1 "wrong" award range** (Wildlife Crossings, 364009). The answer key says $0 to $80 million from the Grants.gov award fields. The AI said there's no minimum or maximum, and quoted the listing's own note that those fields are only filled in because Grants.gov requires them. So the AI's answer is fair; it's the strict answer key that disagrees.
+- **4 quotes that didn't match the page exactly.** 3 of them really are on the page. The page text has a raw HTML space (`&nbsp;`) and the AI wrote a normal space, so the check missed them. The other 1 (Great Lakes, 361418) is a real miss: the AI joined two sentences and skipped the one between them. The meaning is right, but it isn't an exact quote. This is the "brief quotes aren't checked yet" gap from A-17.
+- **The checklist kept all 59 items the AI suggested.** Anthony's quote check didn't need to drop any, and A-16's checks found no problems with the ones kept.
+
+Saved files (all free to rescore with `--replay`):
+
+- `evaluation/snapshots/a16-faithfulness-live-2026-12-01.json` (brief report)
+- `evaluation/snapshots/a16-faithfulness-replay-2026-12-01.json` (brief + checklist report)
+- `evaluation/faithfulness-runs/live-2026-12-01.json` and `checklist-coecs-2026-12-01.json` (the AI's raw replies)
 
 ## Checklist
 
 Anthony's checklist code (AN-14) was merged on Nov 11. It already drops any item whose quote isn't really on the page (using his AN-13 citation check), so made-up quotes shouldn't reach the checklist at all. A-16 still checks the items that are kept, and also looks for things his check doesn't cover, like a wrong date or a missed requirement.
 
-To run it: generate checklist items for the 12 test notices, save them as `{ "documents": [{ "id": "<test notice id>", "items": [...] }] }`, and add `--checklist <file>` to any run. This is **12 more AI calls**, so it gets done together with the live run.
+To run it:
+
+```sh
+# PAID: 12 CoECS calls, runs anthony's checklist code on the 12 test notices and saves the items
+docker exec gost-app sh -lc 'cd /app/packages/server && AI_PROVIDER=coecs node src/scripts/generateFaithfulnessChecklist.js'
+
+# free: scores the saved brief replies and the checklist items together
+docker exec gost-app sh -lc 'cd /app/packages/server && yarn eval:faithfulness --replay evaluation/faithfulness-runs/live-2026-12-01.json --checklist evaluation/faithfulness-runs/checklist-coecs-2026-12-01.json'
+```
 
 ## Limits
 
 - The 11 listing notices are short (2 pages). Real notices are often 50–100+ pages, so a live run here doesn't test long documents. The trap PDF is the only real notice.
 - The answer key only grades what the listings state exactly (purpose, who can apply, award range, cost share, close date). "Key requirements" only get the automatic checks.
 - One reviewer (me).
+- One live run. AI answers can change a little from run to run, so these numbers are one sample, not a guarantee.

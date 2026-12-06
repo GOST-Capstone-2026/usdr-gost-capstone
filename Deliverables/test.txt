@@ -1,0 +1,108 @@
+TEST INSTRUCTIONS - Grant Compliance Assistant (Group 32)
+Verified by Allison Cerna, December 6, 2026, on commit 4d04eaae (develop)
+
+How to test that the project is built and working. Build the project first
+(see build.txt). Every test below is free: outside services (AI, file
+storage, Grants.gov) are faked, so results are the same every time.
+
+
+BEFORE YOU START
+
+1. Start the containers:
+       docker start gost-postgres gost-localstack_main gost-app
+2. Run every server command inside the app container, like this:
+       docker exec gost-app sh -lc 'cd /app/packages/server && <command>'
+3. ALWAYS put AI_PROVIDER=mock in front of test commands. If .env says
+   AI_PROVIDER=coecs, some tests make real, paid AI calls and then fail
+   because they expect the free mock.
+4. If the first run after starting Docker times out, run it again. The
+   database is still warming up.
+
+
+PART 1: AUTOMATED TESTS
+
+Each line: command | what it tests | expected output
+
+Server (run inside the app container):
+
+  AI_PROVIDER=mock yarn test:apis
+      every API route: organizations, grants, matching, documents, grant brief,
+      checklist, deadlines, and the original GOST routes
+      Expected: 316 passing, 1 skipped, 0 failing
+
+  AI_PROVIDER=mock yarn test:lib
+      library code: grant ingest, eligibility, ranking, AI adapter, PDF reading,
+      grant brief, checklist, citation checks, evaluation (about 7 minutes)
+      Expected: 622 passing, 0 failing
+
+  AI_PROVIDER=mock yarn test:isolation
+      one organization can never see or change another's data
+      Expected: 21 passing, 0 failing
+
+  AI_PROVIDER=mock yarn test:failures
+      AI service down, bad AI replies, file storage failing, bad Grants.gov messages
+      Expected: 48 passing, 0 failing
+
+  AI_PROVIDER=mock yarn test:eval
+      evaluation scoring, the 77 matching cases, explanation and summary checks
+      Expected: 62 passing, 0 failing
+
+  AI_PROVIDER=mock yarn test:ai
+      the AI adapter and the AI audit log
+      Expected: 36 passing, 0 failing
+
+Client (also inside the app container):
+
+  docker exec gost-app sh -lc 'cd /app/packages/client && npx vitest --run'
+      the web pages and components
+      Expected: 521 passing, 9 skipped, 0 failing
+
+
+PART 2: EVALUATIONS (test input = the files in data/)
+
+  yarn eval:snapshot
+      Input:    data/matching-fixtures.json and data/demo-opportunities.json
+      Output:   a results file in evaluation/snapshots/
+      Expected: all 8 gates PASS (no wrongly blocked or missed grants,
+                ranking beats random, every explanation grounded, two runs identical)
+
+  yarn eval:faithfulness --self-check
+      Input:    data/faithfulness-fixtures.json
+      Expected: 54 of 54 facts supported, 100% recall, 0 invented facts
+
+  yarn eval:faithfulness --replay evaluation/faithfulness-runs/live-2026-12-01.json --checklist evaluation/faithfulness-runs/checklist-coecs-2026-12-01.json
+      Input:    data/faithfulness-fixtures.json and the saved replies from our
+                real AI run on Dec 1 (free, no AI call)
+      Expected: 181 of 185 facts backed by a real quote, 0 invented facts,
+                59 checklist items with 0 problems, ALL TARGETS MET
+
+  yarn verify:prototype --demo-date 2026-12-04 --db
+      Input:    the demo data, test data and results files
+      Expected: 0 failures. Warnings about grants closing before the demo
+                date are expected.
+
+
+PART 3: CHECK THE APP BY HAND
+
+Test input: the 11 demo grants (data/demo-opportunities.json) and the sample
+PDF (data/hud-sample-notice.pdf).
+
+1. Load the demo grants:
+       docker exec gost-app sh -lc 'cd /app/packages/server && yarn demo:load'
+   Expected: "demo grants now in db: 11 of 11"
+2. Open http://localhost:8080/login and enter a user's email. Open the login
+   link from the email in Mailpit (http://localhost:8025).
+   Expected: the dashboard loads.
+3. Fill in the organization profile and open Grant Matches.
+   Expected: a ranked list of demo grants. Grants the organization can't apply
+   for are marked blocked with a reason. Each match has an explanation with
+   claims and references.
+4. Open a grant from Browse Grants, upload data/hud-sample-notice.pdf and
+   choose Start Analysis.
+   Expected: the run finishes. A grant brief and a compliance checklist
+   appear, and every item cites a page and a quote from the PDF.
+5. Verify a checklist item with a due date and open the deadlines page.
+   Expected: the item shows up as a deadline.
+6. Log in as a user from a different organization (in a private window).
+   Expected: none of the first organization's documents, briefs, checklist
+   items or deadlines are visible.
